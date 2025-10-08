@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    header {
+      background: #1e88e5;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      background: #fff;
+      border-bottom: 2px solid #ddd;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.8rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+      min-width: 120px;
+    }
+
+    .tab.active {
+      background: #1e88e5;
+      color: #fff;
+      border-bottom: 3px solid #1565c0;
+    }
+
+    .content {
+      padding: 1rem;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 0.7rem;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #1e88e5;
+      color: #fff;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      th, td { font-size: 0.8rem; }
+      header { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header> لوحة التحكم</header>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="users">👤 المستخدمون</div>
+    <div class="tab" data-tab="responses">📝 المشاركون اسوب التعلم المفضل مقياس التلكؤ الأكاديمي</div>
+    <div class="tab" data-tab="answers">📄 أجابات الاستبيانات </div>
+    <div class="tab" data-tab="scores">🏆 المشاركون في الأنشطة</div>
+  </div>
+
+  <div class="content" id="tab-content">
+    <p>جارٍ تحميل البيانات...</p>
+  </div>
+
+  <script>
+    // 🟩 الاتصال بـ Supabase
+    const SUPABASE_URL = "https://fbritktjaycleucqkejy.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZicml0a3RqYXljbGV1Y3FrZWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkyMjQ1OTIsImV4cCI6MjA3NDgwMDU5Mn0.wVrtsuHjr9O2Cwc75HMMwNvFssJ6Qo1tNeBfDU1nyGk";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const tabs = document.querySelectorAll('.tab');
+    const content = document.getElementById('tab-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        loadTab(tab.dataset.tab);
+      });
+    });
+
+    async function loadTab(tabName) {
+      content.innerHTML = "<p>⏳ جاري التحميل...</p>";
+      if(tabName === "users") {
+        const { data, error } = await supabase.from('users').select('*');
+        if(error) { content.innerHTML = `<p>خطأ: ${error.message}</p>`; return; }
+        renderTable(data, ["id","full_name","email","created_at"]);
+      }
+
+      if(tabName === "responses") {
+        const { data, error } = await supabase.from('responses_procrastination').select('*');
+        if(error) { content.innerHTML = `<p>خطأ: ${error.message}</p>`; return; }
+        renderTable(data, ["id","participant_name","email","age","gender","education_level","submitted_at"]);
+      }
+
+      if(tabName === "answers") {
+  // 🟩 جلب قائمة المشاركين
+  const { data: participants, error } = await supabase
+      .from('responses_procrastination')
+      .select('id, participant_name');
+
+  if(error) { 
+      content.innerHTML = `<p>خطأ: ${error.message}</p>`; 
+      return; 
+  }
+
+  if(!participants || participants.length === 0) {
+      content.innerHTML = "<p>لا توجد إجابات حتى الآن.</p>";
+      return;
+  }
+
+  // 🟩 بناء قائمة المشاركين
+  let html = `<h3>📝 اختر مشاركًا لعرض إجاباته</h3>`;
+  html += `<ul style="
+      list-style:none;
+      padding:0;
+      display:grid;
+      gap:0.5rem;
+      max-width:400px;
+  ">`;
+
+  participants.forEach(p => {
+    html += `
+      <li>
+        <button 
+          style="
+            width:100%;
+            padding:0.6rem;
+            border:none;
+            border-radius:6px;
+            background:#1e88e5;
+            color:#fff;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+          "
+          onclick="loadAnswers(${p.id}, '${p.participant_name}')">
+          👤 ${p.participant_name}
+        </button>
+      </li>`;
+  });
+
+  html += "</ul>";
+  html += `<div id="answers-details" style="margin-top:1rem;"></div>`;
+  content.innerHTML = html;
+}
+
+// 🟩 دالة جلب الإجابات للمشارك المحدد
+window.loadAnswers = async function(responseId, name) {
+  const detailsDiv = document.getElementById('answers-details');
+  detailsDiv.innerHTML = `<p>⏳ جاري تحميل إجابات ${name}...</p>`;
+
+  const { data: answers, error } = await supabase
+      .from('answers_procrastination')
+      .select('*')
+      .eq('response_id', responseId);
+
+  if(error) {
+    detailsDiv.innerHTML = `<p>⚠️ حدث خطأ: ${error.message}</p>`;
+    return;
+  }
+
+  if(!answers || answers.length === 0) {
+    detailsDiv.innerHTML = `<p>لا توجد إجابات لهذا المشارك.</p>`;
+    return;
+  }
+
+  let html = `<h4>📋 إجابات <span style="color:#1e88e5;">${name}</span></h4>`;
+  html += `<table><thead><tr>
+              <th>رقم السؤال</th>
+              <th>نص السؤال</th>
+              <th>الإجابة</th>
+              <th>القيمة</th>
+          </tr></thead><tbody>`;
+
+  answers.forEach(ans => {
+    html += `<tr>
+               <td>${ans.question_number}</td>
+               <td>${ans.question_text}</td>
+               <td>${ans.answer_label}</td>
+               <td>${ans.answer_value}</td>
+             </tr>`;
+  });
+
+  html += "</tbody></table>";
+  detailsDiv.innerHTML = html;
+};
+
+
+      if(tabName === "scores") {
+        const { data, error } = await supabase.from('activity_scores').select('*');
+        if(error) { content.innerHTML = `<p>خطأ: ${error.message}</p>`; return; }
+        renderTable(data, ["id","student_name","student_email","score","created_at"]);
+      }
+    }
+
+    function renderTable(data, columns) {
+      if (!data || data.length === 0) {
+        content.innerHTML = "<p>لا توجد بيانات للعرض.</p>";
+        return;
+      }
+      let html = "<table><thead><tr>";
+      columns.forEach(col => html += `<th>${col}</th>`);
+      html += "</tr></thead><tbody>";
+
+      data.forEach(row => {
+        html += "<tr>";
+        columns.forEach(col => html += `<td>${row[col] ?? ""}</td>`);
+        html += "</tr>";
+      });
+
+      html += "</tbody></table>";
+      content.innerHTML = html;
+    }
+
+    // 🟩 تحميل التبويب الأول افتراضيًا
+    loadTab('users');
+  </script>
+</body>
+</html>

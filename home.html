@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البيئة التعليمية</title>
+
+  <!-- خط عربي -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== الإعدادات العامة ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Cairo", sans-serif;
+      transition: all 0.3s ease-in-out;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* الخلفية الداكنة */
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+    }
+
+    /* ===== الهيدر ===== */
+    header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;    
+  align-items: center;
+  padding: 20px 20px;
+  background: linear-gradient(to left, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+  backdrop-filter: blur(15px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+  border-bottom: 3px solid rgba(0,245,255,0.4);
+  border-radius: 0 0 25px 25px;       
+  animation: slideDown 1.3s ease;
+  direction: rtl;                       
+  position: sticky;                  
+  top: 0;
+  z-index: 1000;
+}
+
+/* شعارات الهيدر */
+header img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px #00f5ff);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+header img:hover {
+  transform: scale(1.1) rotate(6deg);
+  filter: drop-shadow(0 0 16px #ff00c8);
+}
+
+/* النص أو العنوان في المنتصف */
+header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(to right, #00f5ff, #ff00c8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 1.5s ease;
+  margin: 0;
+}
+
+/* زر خاص (مثلاً تسجيل الدخول أو العودة للرئيسية) */
+header .cta-btn {
+  padding: 10px 25px;
+  background: linear-gradient(to right, #00f5ff, #ff00c8);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+header .cta-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(to right, #ff00c8, #00f5ff);
+}
+
+/* أنيميشن الهيدر */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+    /* ===== شريط التبويبات ===== */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      border-radius: 0 0 20px 20px;
+      animation: fadeInUp 1.3s ease;
+    }
+
+    .tab {
+      padding: 15px 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #555;
+      position: relative;
+    }
+
+    .tab:hover {
+      color: #00b5ff;
+    }
+
+    .tab.active {
+      color: #ff00c8;
+    }
+
+    .tab::after {
+      content: '';
+      position: absolute;
+      right: 50%;
+      bottom: 0;
+      transform: translateX(50%);
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(to right, #00f5ff, #ff00c8);
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    .tab.active::after {
+      width: 70%;
+    }
+
+    /* ===== العنوان ===== */
+    h1 {
+      font-size: 1rem;
+      margin: 25px 0;
+      font-weight: 800;
+      text-align: center;
+      background: linear-gradient(to right, #00f5ff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInDown 1.2s ease;
+    }
+
+    /* ===== صندوق المحتوى ===== */
+    .content-container {
+      width: 95%;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #fff;
+      color: #333;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+      min-height: 300px;
+      animation: fadeIn 1s ease;
+    }
+
+    .tab-content {
+      display: none;
+      font-size: 1.3rem;
+      line-height: 2.2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeSlide 0.8s ease forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%);}
+      to { transform: translateY(0);}
+    }
+
+    @keyframes fadeSlide {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== استجابة الشاشات الصغيرة ===== */
+    @media(max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+      nav {
+        flex-wrap: wrap;
+      }
+      .tab {
+        padding: 12px 20px;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header>
+    <img src="photo/الجامعه.png" alt="الشعار الأول">
+    <img src="photo/القسم.png" alt="الشعار الثاني">
+    <img src="photo/الكليه.png" alt="الشعار الثالث">
+  </header>
+
+  <!-- ===== الحاوية البيضاء ===== -->
+  <div class="main-wrapper">
+    <!-- ===== التبويبات ===== -->
+    <nav>
+      <div class="tab active" data-target="tab2">اسوب التعلم المفضل </div>
+      <div class="tab" data-target="tab1">الرئيسية</div>
+      <div class="tab" data-target="tab3"> الأختبار القبلى </div>
+      <div class="tab disabled" data-target="tab4" id="modulesTab">الموديولات</div>
+      <div class="tab" data-target="tab5"> الأختبار البعدى</div>
+      <div class="tab" data-target="tab6"> مقياس التلكؤ الأكاديمي</div>
+      <div class="tab" data-target="tab7">تواصل معنا</div>
+    </nav>
+
+    <!-- ===== العنوان ===== -->
+    <h1>مستوى التغذية الراجعة التكيفية (الموجزة/التفصيلية) وأثرة على تنمية مهارات تصميم بيئات المحاكاة التفاعلية وخفض التلكؤ الأكاديمي لدى طلاب الدراسات العليا بكلية التربية النوعية </h1>
+
+    <!-- ===== المحتوى ===== -->
+    <div class="content-container">
+
+            <!-- ===== الرئيسية ===== -->
+
+      <div id="tab1" class="tab-content">
+  <section class="objectives-section"><h3>تصميم</h3>
+
+  <div class="names">
+    <span class="right-name">أ.م.د/لمياء الهادي عبد العظيم </span>
+    <span class="left-name">أ.م.د/أسلام محمود لطفي المغربي </span>
+  </div>
+<h3>بعنوان</h3>
+  <p>
+        استكشاف أثر مستوى التغذية الراجعة التكيفية في تطوير قدرات طلاب الدراسات العليا
+    على تصميم بيئات المحاكاة التفاعلية، بالإضافة إلى دوره في خفض التلكؤ الأكاديمي.
+  </p></section>
+  <style>
+    .intro-section {
+  text-align: justify;
+  margin: 20px auto;
+  padding: 20px;
+  background: #f8f8f8;
+  border-radius: 10px;
+  line-height: 1.8;
+}
+
+.title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.names {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 20px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.right-name {
+  text-align: right;
+}
+
+.left-name {
+  text-align: left;
+}
+
+  </style>
+</section>
+
+
+
+  <section class="objectives-section">
+    <h3> أهداف الدراسة</h3>
+    <ul>
+      <li> التعرف على برنامج cospaces edu  </li>
+      <li> تحميل وتثبيت برنامج cospaces edu  </li>
+      <li> التعرف على الواجهة الرسومية للبرنامج </li>
+      <li> إنشاء صف افتراضي واضافة بيئة افتراضية  </li>
+      <li> إنشاء بيئة محاكاة تفاعلية على برنامج cospaces edu </li>
+    </ul>
+  </section>
+
+  <section class="method-section">
+    <h3> منهجية البحث</h3>
+    <p>
+      استخدم البحث المنهج شبه التجريبي بتطبيق استراتيجيات التغذية الراجعة التكيفية
+      على مجموعات من طلاب الدراسات العليا، مع قياس تأثير ذلك على مهاراتهم
+      ومستوى التلكؤ الأكاديمي لديهم.
+    </p>
+  </section>
+
+  <section class="gallery-section">
+    <h3> صور توضيحية</h3>
+    <div class="gallery">
+      <img src="images/simulation1.jpg" alt="بيئة المحاكاة">
+      <img src="images/feedback.jpg" alt="التغذية الراجعة">
+      <img src="images/students.jpg" alt="طلاب الدراسات العليا">
+    </div>
+  </section>
+<style>
+/* ===== الأقسام العامة ===== */
+section {
+  margin: 50px auto;
+  max-width: 1000px;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 1.2s ease;
+  color: #000000;
+  direction: rtl;
+}
+
+section::before,
+section::after {
+  content: '';
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle at center, rgba(0,245,255,0.15), transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+  animation: floating 6s infinite alternate ease-in-out;
+}
+
+section::before {
+  top: -80px;
+  left: -80px;
+}
+
+section::after {
+  bottom: -80px;
+  right: -80px;
+}
+
+/* ===== حركة الفقاعات ===== */
+@keyframes floating {
+  from { transform: translateY(0) translateX(0); }
+  to { transform: translateY(-25px) translateX(25px); }
+}
+
+/* ===== العناوين ===== */
+section h3 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 800;
+  background: linear-gradient(to left, #00f5ff, #ff00c8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 1;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+/* ===== الفقرات ===== */
+section p, section li {
+  font-size: 1.2rem;
+  color: #14080e;
+  line-height: 1.9;
+  z-index: 1;
+  position: relative;
+}
+
+/* ===== قائمة الأهداف ===== */
+.objectives-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.objectives-section li {
+  padding: 12px 40px 12px 12px;
+  margin-bottom: 12px;
+  position: relative;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.objectives-section li::before {
+  content: "✔";
+  position: absolute;
+  right: 15px;
+  font-size: 1.4rem;
+  color: #00f5ff;
+  text-shadow: 0 0 8px #ff00c8;
+}
+
+.objectives-section li:hover {
+  transform: translateX(-8px) scale(1.02);
+  background: linear-gradient(to right, rgba(0,245,255,0.15), rgba(255,0,200,0.15));
+}
+
+/* ===== معرض الصور ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  justify-items: center;
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  filter: brightness(0.95) contrast(1.05);
+}
+
+.gallery img:hover {
+  transform: scale(1.08) rotate(1deg);
+  box-shadow: 0 12px 35px rgba(0,245,255,0.35);
+  filter: brightness(1.1) contrast(1.1);
+}
+
+/* ===== أنيميشن عام ===== */
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(50px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-40px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+  </style>
+</div>
+
+
+                  <!-- ===== 2 ===== -->
+
+      <!-- داخل التبويب الثاني -->
+<div id="tab2" class="tab-content active">
+  <h2 class="form-title">📝 المقياس الدراسي (R-SPQ-2F)  </h2>
+
+  <form id="spqForm">
+    <!-- بيانات المشارك -->
+    <fieldset class="info">
+      <legend>البيانات الأساسية</legend>
+      <label>الاسم الكامل:</label>
+      <input type="text" name="participant_name" required>
+
+      <label>البريد الإلكتروني:</label>
+      <input type="email" name="email">
+
+      <label>العمر:</label>
+      <input type="number" name="age" min="15" max="90">
+
+      <label>الجنس:</label>
+      <select name="gender">
+        <option value="">-- اختر --</option>
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+
+      <label>المؤهل الدراسي:</label>
+      <input type="text" name="education_level">
+    </fieldset>
+
+    <!-- أسئلة المقياس -->
+    <fieldset class="questions">
+      <legend>الأسئلة</legend>
+      <p class="scale-note">اختر من 1 (نادراً جداً) إلى 5 (دائماً)</p>
+      <div id="questions"></div>
+    </fieldset>
+
+    <button type="submit" class="submit-btn">إرسال الاستجابة</button>
+  </form>
+
+  <div id="msg"></div>
+</div>
+
+<style>
+  #tab2 {
+    direction: rtl;
+    font-family: Tahoma, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .form-title {text-align:center;margin-bottom:20px;}
+  fieldset {border:1px solid #ccc;border-radius:8px;margin-bottom:20px;padding:15px;}
+  label {display:block;margin-top:10px;font-weight:bold;}
+  input,select {width:100%;padding:8px;margin-top:5px;margin-bottom:10px;border:1px solid #aaa;border-radius:5px;}
+  .scale-note {font-size:14px;margin-bottom:10px;}
+  .question {background:#f9f9f9;border-radius:6px;padding:10px;margin-bottom:10px;}
+  .question p {margin:0 0 5px;font-weight:bold;}
+  .submit-btn {background:#0077b6;color:#fff;border:none;padding:12px 20px;border-radius:6px;font-size:16px;cursor:pointer;}
+  .submit-btn:hover {background:#023e8a;}
+  #msg {margin-top:15px;font-weight:bold;}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://fbritktjaycleucqkejy.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZicml0a3RqYXljbGV1Y3FrZWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkyMjQ1OTIsImV4cCI6MjA3NDgwMDU5Mn0.wVrtsuHjr9O2Cwc75HMMwNvFssJ6Qo1tNeBfDU1nyGk";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* نصوص الأسئلة */
+const questionsText = [
+ "أشعر أحياناً أن الدراسة تمنحني شعوراً بالرضا الشخصي العميق.",
+ "أجد أنه يجب أن أبذل جهداً كافياً حول الموضوع لأكوّن استنتاجي الخاص قبل أن أشعر بالرضا.",
+ "هدفي هو اجتياز المقرر بأقل جهد ممكن.",
+ "أدرس فقط ما يُعطى في الصف أو في خطط المقرر بشكل جاد.",
+ "أشعر أن أي موضوع يمكن أن يصبح شيقاً جداً متى ما تعمّقت فيه.",
+ "أجد معظم المواضيع الجديدة ممتعة وغالباً أقضي وقتاً إضافياً للحصول على مزيد من المعلومات عنها.",
+ "لا أجد المقرر مثيراً للاهتمام، لذا أكتفي بالحد الأدنى من العمل.",
+ "أتعلم بعض الأمور عن ظهر قلب بتكرارها حتى أحفظها ولو لم أفهمها.",
+ "أجد أن دراسة المواضيع الأكاديمية أحياناً تكون مثيرة مثل رواية جيدة أو فيلم.",
+ "أختبر نفسي في المواضيع المهمة حتى أفهمها تماماً.",
+ "أستطيع غالباً النجاح في الاختبارات بحفظ أقسام أساسية دون محاولة فهمها.",
+ "أقتصر في دراستي عادةً على ما يُطلب تحديداً وأعتقد أنه لا داعي لعمل أي شيء إضافي.",
+ "أبذل جهداً كبيراً في الدراسة لأنني أجد المادة مثيرة للاهتمام.",
+ "أقضي الكثير من وقت فراغي في معرفة المزيد عن المواضيع الشيقة التي نوقشت في الصفوف المختلفة.",
+ "أرى أنه لا فائدة من دراسة المواضيع بعمق فهي تُربك وتهدر الوقت طالما يكفي معرفة سطحية للنجاح.",
+ "أعتقد أن المحاضرين لا ينبغي أن يتوقعوا من الطلاب قضاء وقت طويل في دراسة مواد لن تكون في الاختبار.",
+ "أحضر معظم المحاضرات ومعي أسئلة أبحث عن إجابات لها.",
+ "أحرص على الاطلاع على أغلب القراءات المقترحة المصاحبة للمحاضرات.",
+ "لا أرى جدوى من تعلم مادة غير مرجح أن تأتي في الامتحان.",
+ "أجد أن أفضل طريقة لاجتياز الاختبارات هي محاولة حفظ إجابات الأسئلة المحتملة."
+];
+
+/* توليد واجهة الأسئلة */
+const qContainer = document.getElementById('questions');
+questionsText.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `
+    <p>السؤال ${i+1}: ${q}</p>
+    <select name="q${i+1}" required>
+      <option value="">-- اختر --</option>
+      <option value="1|نادراً جداً">1 - نادراً جداً</option>
+      <option value="2|نادراً">2 - نادراً</option>
+      <option value="3|أحياناً">3 - أحياناً</option>
+      <option value="4|غالباً">4 - غالباً</option>
+      <option value="5|دائماً">5 - دائماً</option>
+    </select>
+  `;
+  qContainer.appendChild(div);
+});
+
+/* معالجة الإرسال */
+const form = document.getElementById('spqForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const formData = new FormData(form);
+  const participant = {
+    participant_name: formData.get('participant_name'),
+    email: formData.get('email') || null,
+    age: formData.get('age') ? Number(formData.get('age')) : null,
+    gender: formData.get('gender') || null,
+    education_level: formData.get('education_level') || null
+  };
+
+  // إدخال بيانات المشارك
+  const { data: respData, error: respError } = await supabase
+    .from('responses_ar_spq2f')
+    .insert([participant])
+    .select('id')
+    .single();
+
+  const msg = document.getElementById('msg');
+  if (respError) {
+    console.error(respError);
+    msg.style.color = 'red';
+    msg.textContent = '❌ حدث خطأ أثناء حفظ بيانات المشارك.';
+    return;
+  }
+
+  const responseId = respData.id;
+  // تجهيز إجابات الأسئلة
+  const answers = [];
+  questionsText.forEach((qText, i) => {
+    const val = formData.get(`q${i+1}`);
+    const [score, label] = val.split('|');
+    answers.push({
+      response_id: responseId,
+      question_number: i+1,
+      question_text: qText,
+      answer_value: Number(score),
+      answer_label: label
+    });
+  });
+
+  // إدخال الإجابات
+  const { error: ansError } = await supabase
+    .from('answers_ar_spq2f')
+    .insert(answers);
+
+  if (ansError) {
+    console.error(ansError);
+    msg.style.color = 'red';
+    msg.textContent = '❌ تم حفظ بيانات المشارك لكن حدث خطأ أثناء حفظ الإجابات.';
+  } else {
+    msg.style.color = 'green';
+    msg.textContent = '✅ تم حفظ الاستجابة كاملة بنجاح!';
+    form.reset();
+  }
+});
+</script>
+
+                  <!-- ===== 4 ===== -->
+
+      <div id="tab4" class="tab-content">
+  <h2 class="modules-title">الموديولات التعليمية</h2>
+<h2 class="modules-title">--------------- </h2>
+  <div class="modules-grid">
+    <div class="module-card" onclick="location.href='module1.html'">
+      <span class="icon">📘</span>
+      <h3>الموديول الأول</h3>
+      <p>مقدمة عن المحاكاة التفاعلية</p>
+    </div>
+
+    <div class="module-card" onclick="location.href='module2.html'">
+      <span class="icon">📘</span>
+      <h3>الموديول الثاني</h3>
+      <p>تصميم الأنشطة التفاعلية</p>
+    </div>
+
+    <div class="module-card" onclick="location.href='module3.html'">
+      <span class="icon">📘</span>
+      <h3>الموديول الثالث</h3>
+      <p>ضبط التغذية الراجعة التكيفية</p>
+    </div>
+
+    <div class="module-card" onclick="location.href='module4.html'">
+      <span class="icon">📘</span>
+      <h3>الموديول الرابع</h3>
+      <p>التقييم وتحليل الأداء</p>
+    </div>
+  </div>
+  <style>
+    /* ===== العنوان ===== */
+.modules-title {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  background: linear-gradient(to left, #00f5ff, #ff00c8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInDown 1s ease-in-out;
+  font-weight: 800;
+}
+
+/* ===== شبكة الموديولات ===== */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 0 50px;
+  direction: rtl; 
+  animation: fadeInUp 1s ease-in-out;
+}
+
+/* ===== بطاقة الموديول ===== */
+.module-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 15px;
+  padding: 20px 20px;
+  text-align: center;
+  color: #000000;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  transition: transform 0.5s, box-shadow 0.5s, background 0.5s;
+  position: relative;
+  overflow: hidden;
+}
+
+.module-card .icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 8px #00f5ff);
+  animation: pulse 2s infinite;
+}
+
+.module-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.module-card p {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.module-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+  background: linear-gradient(to bottom right, rgba(0,245,255,0.2), rgba(255,0,200,0.25));
+}
+
+/* ===== أنيميشن الأيقونة ===== */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px #00f5ff); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 20px #ff00c8); }
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(40px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-40px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+  </style>
+</div>
+                  <!-- ===== 6 ===== -->
+
+      <!-- ============================
+مقياس التلكؤ الأكاديمي  
+============================ -->
+
+<div id="tab6" class="tab-content">
+  <h3 class="form-title">📝 مقياس التلكؤ الأكاديمي في مهارات إنتاج بيئات المحاكاة التفاعلية</h2>
+
+  <form id="procrastForm">
+    <!-- بيانات المشارك -->
+    <fieldset class="info">
+      <legend>البيانات العامة</legend>
+
+      <label>الاسم الكامل:</label>
+      <input type="text" name="participant_name" required>
+
+      <label>البريد الإلكتروني:</label>
+      <input type="email" name="email">
+
+      <label>العمر:</label>
+      <input type="number" name="age" min="15" max="90">
+
+      <label>الجنس:</label>
+      <select name="gender">
+        <option value="">-- اختر --</option>
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+
+      <label>المؤهل الدراسي:</label>
+      <input type="text" name="education_level">
+    </fieldset>
+
+    <!-- أسئلة المقياس -->
+    <fieldset class="questions">
+      <legend>العبارات</legend>
+      <p class="scale-note">اختر من 1 (لا تنطبق إطلاقًا) إلى 5 (تنطبق تمامًا)</p>
+      <div id="procQuestions"></div>
+    </fieldset>
+
+    <button type="submit" class="submit-btn">إرسال الاستجابة</button>
+  </form>
+
+  <div id="procMsg" aria-live="polite"></div>
+</div>
+
+<!-- ============================
+        التنسيقات
+============================ -->
+<style>
+  #tab6 { direction: rtl; font-family: Tahoma, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
+  .form-title { text-align: center; margin-bottom: 20px; }
+  fieldset { border: 1px solid #ccc; border-radius: 8px; margin-bottom: 20px; padding: 15px; }
+  legend { font-weight: bold; }
+  label { display: block; margin-top: 10px; font-weight: 600; }
+  input, select { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 10px; border: 1px solid #bbb; border-radius: 5px; }
+  .scale-note { font-size: 14px; margin-bottom: 10px; }
+  .question { background: #f9f9f9; border-radius: 6px; padding: 10px; margin-bottom: 10px; }
+  .question p { margin: 0 0 8px; font-weight: 600; }
+  .submit-btn { background: #0077b6; color: #fff; border: none; padding: 12px 20px; border-radius: 6px; font-size: 15px; cursor: pointer; }
+  .submit-btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+  #procMsg { margin-top: 15px; font-weight: bold; }
+</style>
+
+<!-- ============================
+ تحميل مكتبة Supabase أولاً
+============================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<!-- ============================
+       كود الفورم والاتصال
+============================ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // بيانات الاتصال بـ Supabase
+  const SUPABASE_URL = "https://fbritktjaycleucqkejy.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZicml0a3RqYXljbGV1Y3FrZWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkyMjQ1OTIsImV4cCI6MjA3NDgwMDU5Mn0.wVrtsuHjr9O2Cwc75HMMwNvFssJ6Qo1tNeBfDU1nyGk";
+
+  // إنشاء عميل Supabase
+  if (!window.supabase) {
+    console.error("❌ مكتبة Supabase لم تُحمَّل");
+    document.getElementById('procMsg').textContent = "❌ خطأ في تحميل مكتبة Supabase";
+    return;
+  }
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  console.log("✅ Supabase جاهز");
+
+  // العبارات
+  const questionsText = [
+    "أؤجل البدء في تصميم بيئة افتراضية جديدة حتى وقت قصير جدًا قبل موعد التسليم.",
+    "أترك تعلم الأدوات والبرامج اللازمة للإنتاج إلى اللحظة الأخيرة.",
+    "أؤخر اختبار البيئة الافتراضية للتأكد من صلاحيتها حتى وقت متأخر.",
+    "غالبًا ما أؤجل إدراج الوسائط (صوت – فيديو – صور) في البيئة الافتراضية.",
+    "لا أبدأ في كتابة الأكواد أو إعداد المكونات التفاعلية إلا عند اقتراب الموعد النهائي.",
+    "أنشغل بأنشطة غير مرتبطة بالإنتاج (مثل تصفح الإنترنت) بدلًا من إكمال البيئة الافتراضية.",
+    "أضع خطة لإنتاج البيئة ثم لا ألتزم بها.",
+    "كثيرًا ما أقول: \"سأبدأ غدًا\" دون أن أبدأ فعلاً بالعمل على البيئة.",
+    "أترك أجزاء بسيطة من المشروع غير مكتملة وأؤجل استكمالها.",
+    "أتأخر في جمع الموارد التعليمية اللازمة للمشروع.",
+    "أشعر بالقلق أنني لن أنجح في تصميم البيئة الافتراضية بشكل جيد.",
+    "أفتقر أحيانًا إلى الحافز الداخلي للاستمرار في إنجاز البيئة.",
+    "أعتقد أنني أعمل بشكل أفضل عندما أكون تحت ضغط الوقت.",
+    "أحيانًا لا أبدأ المشروع لأنني لا أعرف من أين أبدأ.",
+    "أفضل القيام بأنشطة أكثر متعة من العمل على إنتاج البيئة الافتراضية."
+  ];
+
+  // تعبئة الأسئلة في الفورم
+  const qContainer = document.getElementById('procQuestions');
+  questionsText.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'question';
+    div.innerHTML = `
+      <p>العبارة ${i + 1}: ${q}</p>
+      <select name="q${i + 1}" required>
+        <option value="">-- اختر --</option>
+        <option value="1|لا تنطبق إطلاقًا">1 - لا تنطبق إطلاقًا</option>
+        <option value="2|تنطبق بدرجة قليلة">2 - تنطبق بدرجة قليلة</option>
+        <option value="3|تنطبق بدرجة متوسطة">3 - تنطبق بدرجة متوسطة</option>
+        <option value="4|تنطبق بدرجة كبيرة">4 - تنطبق بدرجة كبيرة</option>
+        <option value="5|تنطبق تمامًا">5 - تنطبق تمامًا</option>
+      </select>`;
+    qContainer.appendChild(div);
+  });
+
+  // إرسال الفورم
+  const form = document.getElementById('procrastForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('procMsg');
+    msg.textContent = '';
+    msg.style.color = '';
+
+    const fd = new FormData(form);
+    const participant = {
+      participant_name: fd.get('participant_name'),
+      email: fd.get('email') || null,
+      age: fd.get('age') ? Number(fd.get('age')) : null,
+      gender: fd.get('gender') || null,
+      education_level: fd.get('education_level') || null
+    };
+
+    try {
+      // إضافة صف المشارك
+      const { data: resp, error: respErr } = await supabaseClient
+        .from('responses_procrastination')
+        .insert([participant])
+        .select('id')
+        .single();
+
+      if (respErr) throw respErr;
+      const responseId = resp.id;
+
+      // جمع الإجابات
+      const answers = [];
+      questionsText.forEach((qText, i) => {
+        const val = fd.get(`q${i + 1}`);
+        const [score, label] = val.split('|');
+        answers.push({
+          response_id: responseId,
+          question_number: i + 1,
+          question_text: qText,
+          answer_value: Number(score),
+          answer_label: label
+        });
+      });
+
+      // إدخال الإجابات
+      const { error: ansErr } = await supabaseClient
+        .from('answers_procrastination')
+        .insert(answers);
+
+      if (ansErr) throw ansErr;
+
+      msg.style.color = 'green';
+      msg.textContent = '✅ تم حفظ الاستجابة بنجاح!';
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      msg.style.color = 'red';
+      msg.textContent = '❌ خطأ أثناء الحفظ: ' + (err.message || err);
+    }
+  });
+});
+</script>
+
+
+                  <!-- ===== 7 ===== -->
+
+      <div id="tab7" class="tab-content">
+
+  <!-- عنوان التبويب -->
+  <h2 class="contact-title"> المعلومات الشخصية للتواصل</h2>
+
+  <!-- حاوية البطاقات -->
+  <div class="cards-container">
+    
+    <!-- البطاقة الأولى -->
+    <div class="profile-card">
+      <img src="photo/lmiaa.jfif" alt="صورة شخصية" class="profile-img">
+      <h3>أ.م.د/لمياء الهادي</h3>
+      <p class="job-title">أستاذ مساعد تكنولوجيا التعليم – كلية التربية النوعية</p>
+
+      <p class="bio">
+        متخصصة في تصميم بيئات المحاكاة التفاعلية وتطوير استراتيجيات التغذية الراجعة التكيفية
+        لدعم تعلم طلاب الدراسات العليا.
+      </p>
+
+      <!-- أيقونات التواصل -->
+      <div class="contact-icons">
+        <a href="mailto:lamiaaelhady11@gmail.com" class="icon email" title="بريد إلكتروني">📧</a>
+        <a href="tel:+201062519596" class="icon phone" title="اتصال هاتفي">📞</a>
+        <a href="https://wa.me/201062519596" class="icon whatsapp" target="_blank" title="واتساب">💬</a>
+        <a href="https://www.linkedin.com/in/example" class="icon linkedin" target="_blank" title="لينكدإن">🔗</a>
+      </div>
+    </div>
+
+    <!-- البطاقة الثانية -->
+    <div class="profile-card">
+      <img src="photo/eslam.jpg" alt="صورة شخصية" class="profile-img">
+      <h3>أ.م.د/إسلام محمود لطفي </h3>
+      <p class="job-title">أستاذ مساعد تكنولوجيا التعليم – كلية التربية النوعية</p>
+
+      <p class="bio">
+        متخصص في تطوير النظم التعليمية الذكية وتطبيقات الواقع المعزز لدعم العملية التعليمية وتحسين تفاعل الطلاب.
+      </p>
+
+      <!-- أيقونات التواصل -->
+      <div class="contact-icons">
+        <a href="mailto:eslam.m.lotfy@example.com" class="icon email" title="بريد إلكتروني">📧</a>
+        <a href="tel:+201011223344" class="icon phone" title="اتصال هاتفي">📞</a>
+        <a href="https://wa.me/201011223344" class="icon whatsapp" target="_blank" title="واتساب">💬</a>
+        <a href="https://www.linkedin.com/in/eslam-lotfy" class="icon linkedin" target="_blank" title="لينكدإن">🔗</a>
+      </div>
+    </div>
+
+  </div> <!-- نهاية حاوية البطاقات -->
+
+  <!-- قسم معلومات إضافية -->
+  <div class="extra-info">
+    <h3> معلومات إضافية</h3>
+    <ul>
+      <li><strong>البريد:</strong> lamiaaelhady11@gmail.com</li>
+      <li><strong>الهاتف:</strong> ⁦+20 10 62519596</li>
+      <li><strong>العنوان:</strong> كلية التربية النوعية – جامعة الزقازيق </li>
+    </ul>
+  </div>
+
+  <style>
+    /* عنوان التبويب */
+    .contact-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #00b5ff;
+      margin-bottom: 30px;
+    }
+
+    /* حاوية البطاقات */
+    .cards-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    /* البطاقة الشخصية */
+    .profile-card {
+      width: 300px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      padding: 30px 20px;
+      text-align: center;
+      animation: fadeInDown 1s ease;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-8px);
+    }
+
+    /* صورة شخصية */
+    .profile-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 4px solid #00f5ff;
+      box-shadow: 0 0 20px rgba(0,245,255,0.5);
+      transition: transform 0.4s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.08);
+    }
+
+    /* اسم الوظيفة */
+    .profile-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .job-title {
+      font-size: 1rem;
+      color: #777;
+      margin-bottom: 15px;
+    }
+
+    /* النبذة التعريفية */
+    .bio {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* أيقونات التواصل */
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .contact-icons .icon {
+      font-size: 1.5rem;
+      text-decoration: none;
+      background: linear-gradient(to right, #00f5ff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-icons .icon:hover {
+      transform: scale(1.3) rotate(8deg);
+    }
+
+    /* قسم المعلومات الإضافية */
+    .extra-info {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #f9f9f9;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .extra-info h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #ff00c8;
+    }
+
+    .extra-info ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .extra-info li {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .extra-info strong {
+      color: #00b5ff;
+    }
+
+    /* أنيميشن */
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</div>
+
+
+<!-- ===== 3 ===== -->
+
+      <!-- 🔹 تبويب الاختبار القبلي -->
+<div id="tab3" class="tab-content">
+  <h2 class="test-title">الاختبار القبلي</h2>
+
+  <form id="pretest-form">
+<h2 class="test-title">أولا: عبارات تحديد الصواب من الخطأ</h2>
+    <!-- سؤال صواب/خطأ -->
+    <div class="question-card">
+      <p class="question-text"> تعرف بيئات المحاكاة التفاعلية بأنها بيئة الكترونية تفاعلية مولدة بالكمبيوتر. </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q1" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q1" value="false"> خطأ</label>
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> تتميز بيئات المحاكاة التفاعلية بالتفاعلية والانغماس. </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q2" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q2" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> تتيح برمجيات المحاكاة التفاعلية إمكانية تحريك المواد الافتراضية بالصوت أو حركة العين. </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q3" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q3" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> الحضور عن بعد أحد أهداف برمجيات المحاكاة التفاعلية. </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q4" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q4" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> أهم ما تتميز به بيئات المحاكاة التفاعلية عن بيئات الواقع الحقيقي التعلم التعاوني. </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q5" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q5" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> تسمح بيئات المحاكاة التفاعلية للمتعلم بتغيير زاوية الرؤية داخل البيئة </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q6" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q6" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يعتبر برنامج cospaces Edu من أهم تطبيقات المحاكاة التفاعلية. </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q7" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q7" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يتيح برنامج cospaces Edu للطلاب انشاء كائنات ثلاثية الابعاد والتحكم فيها دون الحاجة إلى البرمجة </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q8" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q8" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يتميز برنامج cospaces Edu بسهولة التحميل وتسجيل الدخول عليه </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q9" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q9" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يوفر برنامج Edu cospaces واجهة رسومية سهلة الاستخدام </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q10" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q10" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يعد برنامج cospaces Edu من أهم تطبيقات الواقع الافتراضي لإنشاء المحتوى التفاعلي </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q11" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q11" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يمكن التعامل مع برنامج cospaces Edu من خلال الاتصال بالإنترنت أو بدون الاتصال بالإنترنت </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q12" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q12" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> برنامج cospaces Edu مجاني وغير مدفوع بشكل كامل </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q13" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q13" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يوفر برنامج cospaces Edu أداة اتصال بين المعلم والطالب </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q14" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q14" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يتميز برنامج cospaces Edu بتوفر واجهته باللغتين العربية والإنجليزية فقط </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q15" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q15" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يتيح برنامج cospaces Edu مشاهدة القوالب الجاهزة ولا يمكن التعديل عليها </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q16" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q16" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يمكن الدخول للصف الافتراضي ببرنامج cospaces Edu دون الحاجة إلى كود الصف </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q17" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q17" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> توضع الكاميرا داخل البيئة خلف المشهد </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q18" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q18" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> لإنشاء صف افتراضي من خلال برنامج cospaces Edu اختر add cospaces </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q19" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q19" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> لإضافة background للبيئة اختر خلفية من library </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q20" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q20" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يمكن تحميل الكائن من upload واضافته إلى البيئة </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q21" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q21" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يستخدم تبويب environment لإضافة الصور إلى البيئة </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q22" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q22" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يتيح برنامج cospaces Edu إدراج صوت إلى الكائن </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q23" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q23" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> لإضافة مشهد جديد من تبويب code </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q24" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q24" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يتيح برنامج cospaces Edu انشاء اختبار الكتروني </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q25" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q25" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يمكن تغير مظهر الكائن من قائمة material </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q26" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q26" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> للتحكم في حركة الكائنات من قائمة Transport </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q27" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q27" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> برنامج cospaces Edu يستخدم أكثر من مشهد للبيئة الواحدة </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q28" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q28" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يمكنك انشاء اختبار الكتروني بطريقة سهلة عن طريق تركيب الأوامر مع بعضها  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q29" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q29" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> المشهد sceneيظهر عليه نتيجة العمل أو البيئة </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q30" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q30" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يمكن وضع صورة من ملف كخلفية للبيئة </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q31" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q31" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> يمكن أن يكون للكائن الواحد أكثر من مظهر </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q32" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q32" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> تستخدم material في حركة الكائنات أو دورانها </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q33" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q33" value="false"> خطأ</label>
+      </div>
+    </div><div class="question-card">
+      <p class="question-text"> لا يمكن التحكم في اتجاه دوران الكائن أثناء التصميم </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q34" value="true"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q34" value="false"> خطأ</label>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="question-text">مجموعة action بالمقطع البرمجي تستخدم في إضافة أسئلة للاختبار الالكتروني</p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q35" value="false"> صواب</label>
+        <label class="answer-option"><input type="radio" name="q35" value="true"> خطأ</label>
+      </div>
+    </div>
+
+
+    <!-- اختيار من متعدد نصي -->
+     <h2 class="test-title">ثانيًا: أسئلة الاختيار من متعدد:</h2>
+    <div class="question-card">
+      <p class="question-text">  	أي مما يلي يتم عليه تصميم واجهة البيئة التي يتعامل معها المستخدم  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q36" value="true">  ‌أ.	Scene </label>
+        <label class="answer-option"><input type="radio" name="q36" value="paint">  ‌ب.	Cospace  </label>
+        <label class="answer-option"><input type="radio" name="q36" value="excel">  ‌ج.	Excel  </label>
+        <label class="answer-option"><input type="radio" name="q36" value="powerpoint">  ‌د.	PowerPoint  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  	من أي مما يلي يمكن اختيار مشهد ثلاثي الأبعاد  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q37" value="forums"> ‌أ.	Scene  </label>
+        <label class="answer-option"><input type="radio" name="q37" value="true">  ‌ب.	3d environment  </label>
+        <label class="answer-option"><input type="radio" name="q37" value="excel">  ‌ج.	Tour  </label>
+        <label class="answer-option"><input type="radio" name="q37" value="excel">  ‌د.	3d model  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  	تتسم بيئات التعلم الافتراضية ثلاثية الأبعاد   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q38" value="forums"> ‌أ.	بالإبحار  </label>
+        <label class="answer-option"><input type="radio" name="q38" value="paint">  ‌ب.	التحكم الذاتي  </label>
+        <label class="answer-option"><input type="radio" name="q38" value="excel">  ‌ج.	التفاعل  </label>
+        <label class="answer-option"><input type="radio" name="q38" value="true">  ‌د.	كل ماسبق  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">   	كل ما يلي يعد من مكونات الشاشة الرئيسية لبرنامج cospaces ماعدا  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q39" value="forums">  ‌أ.	gallery </label>
+        <label class="answer-option"><input type="radio" name="q39" value="paint">  ‌ب.	3d environment  </label>
+        <label class="answer-option"><input type="radio" name="q39" value="true">  ‌ج.	Tour  </label>
+        <label class="answer-option"><input type="radio" name="q39" value="excel">  ‌د.	3d model  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> 	إضافة background إلى البيئة    </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q40" value="forums">  ‌أ.	من خلال إعدادات المشهد  </label>
+        <label class="answer-option"><input type="radio" name="q40" value="paint">  ‌ب.	من خلال أدوات الرسم  </label>
+        <label class="answer-option"><input type="radio" name="q40" value="excel">  ‌ج.	من خلال مكتبة الصور  </label>
+        <label class="answer-option"><input type="radio" name="q40" value="true">  ‌د.	من خلال تحميل صورة  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  	من أي مما يلي يمكن إدراج كائنات إلى البيئة    </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q41" value="true"> ‌أ.	Library  </label>
+        <label class="answer-option"><input type="radio" name="q41" value="paint">  ‌ب.	3D Models  </label>
+        <label class="answer-option"><input type="radio" name="q41" value="excel">  ‌ج.	Images  </label>
+        <label class="answer-option"><input type="radio" name="q41" value="excel">  ‌د.	Videos  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  	أي الأدوات الأتية تستخدم لتغيير مظهر الكائن  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q42" value="forums">  ‌أ.	Action </label>
+        <label class="answer-option"><input type="radio" name="q42" value="paint">  ‌ب.	Material  </label>
+        <label class="answer-option"><input type="radio" name="q42" value="excel">  ‌ج.	Code  </label>
+        <label class="answer-option"><input type="radio" name="q42" value="true">  ‌د.	Transform  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  بأي الأوامر الأتية يتم دمج الكائنات في البيئة   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q43" value="forums"> ‌أ.	Group  </label>
+        <label class="answer-option"><input type="radio" name="q43" value="true">  ‌ب.	duplicate  </label>
+        <label class="answer-option"><input type="radio" name="q43" value="excel">  ‌ج.	Merge  </label>
+        <label class="answer-option"><input type="radio" name="q43" value="excel">  ‌د.	copy  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">   	أي القوائم الأتية تستخدم لإضافة فيديو إلى البيئة  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q44" value="forums"> ‌أ.	Library  </label>
+        <label class="answer-option"><input type="radio" name="q44" value="paint"> ب.	Environment   </label>
+        <label class="answer-option"><input type="radio" name="q44" value="true">  ج.	Upload  </label>
+        <label class="answer-option"><input type="radio" name="q44" value="excel">  ‌د.	Download  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  	أي القوائم الأتية يستخدم لإضافة مقطع صوتي  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q45" value="forums">  ‌أ.	Record </label>
+        <label class="answer-option"><input type="radio" name="q45" value="true">  ‌ب.	Audio  </label>
+        <label class="answer-option"><input type="radio" name="q45" value="excel">  ‌ج.	Voice nots  </label>
+        <label class="answer-option"><input type="radio" name="q45" value="excel">  ‌د.	Voice  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> 	أي مما يلي يستخدم لإنشاء اختبار الكتروني   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q46" value="forums">  ‌أ.	Link </label>
+        <label class="answer-option"><input type="radio" name="q46" value="true">  ‌ب.	Form  </label>
+        <label class="answer-option"><input type="radio" name="q46" value="excel">  ‌ج.	Coblocks  </label>
+        <label class="answer-option"><input type="radio" name="q46" value="excel"> ‌د.	all   </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  أي الأوامر الأتية يتم الضغط عليه لمشاهدة مشروعك بعد الانتهاء منه  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q47" value="forums">  ‌أ.	Preview </label>
+        <label class="answer-option"><input type="radio" name="q47" value="true">  ‌ب.	Play  </label>
+        <label class="answer-option"><input type="radio" name="q47" value="excel">  ‌ج.	Watch  </label>
+        <label class="answer-option"><input type="radio" name="q47" value="excel">  ‌د.	Open  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> 	يتيح لك برنامج cospaces مشاركة تصميمك مع زملائك بواسطة  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q48" value="forums"> ‌أ.	Share  </label>
+        <label class="answer-option"><input type="radio" name="q48" value="paint">  ‌ب.	Link  </label>
+        <label class="answer-option"><input type="radio" name="q48" value="excel">  ‌ج.	Export  </label>
+        <label class="answer-option"><input type="radio" name="q48" value="true">  ‌د.	All  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> أي القوائم الأتية يتم التحكم من خلالها في حركة الكائن   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q49" value="forums"> ‌أ.	Move  </label>
+        <label class="answer-option"><input type="radio" name="q49" value="paint">  ‌ب.	reactions  </label>
+        <label class="answer-option"><input type="radio" name="q49" value="true">  ‌ج.	Coblocks  </label>
+        <label class="answer-option"><input type="radio" name="q49" value="excel">   ‌د.	material </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> 	بأي مما يلي يمكن الإبحار داخل البيئة  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q50" value="forums">  ‌أ.	زر الماوس الأيسر </label>
+        <label class="answer-option"><input type="radio" name="q50" value="paint">  ‌ب.	زر التمرير بالماوس  </label>
+        <label class="answer-option"><input type="radio" name="q50" value="excel">  ‌ج.	الأسهم بلوحة المفاتيح  </label>
+        <label class="answer-option"><input type="radio" name="q50" value="true"> ‌د.	كل ما سبق   </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> 	أي مما يلي يتم اختياره لإضافة نصوص إلى البيئة   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q51" value="true"> ‌أ.	Textbox  </label>
+        <label class="answer-option"><input type="radio" name="q51" value="paint">  ‌ب.	library  </label>
+        <label class="answer-option"><input type="radio" name="q51" value="excel"> ‌ج.	Building   </label>
+        <label class="answer-option"><input type="radio" name="q51" value="excel">  ‌د.	action  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> 	أي مما يلي يستخدم في تغيير لغة البرنامج   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q52" value="true">  ‌أ.	إعدادات الحساب </label>
+        <label class="answer-option"><input type="radio" name="q52" value="paint">  ‌ب.	شريط القوائم  </label>
+        <label class="answer-option"><input type="radio" name="q52" value="excel">  ‌ج.	شريط الأدوات  </label>
+        <label class="answer-option"><input type="radio" name="q52" value="excel">  ‌د.	المعرض  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">	بأي الأوامر الأتية يتم فصل أي تركيب برمجي   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q53" value="forums">  ‌أ.	الأعلى </label>
+        <label class="answer-option"><input type="radio" name="q53" value="paint">  ‌ب.	المنتصف  </label>
+        <label class="answer-option"><input type="radio" name="q53" value="excel">  ‌ج.	الأسفل  </label>
+        <label class="answer-option"><input type="radio" name="q53" value="true">  ‌د.	أ و ج معًا  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> 	مجموعة الأوامر التي يتم تركيبها بترتيب معين  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q54" value="forums"> ‌أ.	Blocks  </label>
+        <label class="answer-option"><input type="radio" name="q54" value="paint">  ‌ب.	Reactions  </label>
+        <label class="answer-option"><input type="radio" name="q54" value="true">  ‌ج.	Coblocks  </label>
+        <label class="answer-option"><input type="radio" name="q54" value="excel">  ‌د.	Material  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> أي مما يلي يستخدم للتحكم في وضع الكاميرا داخل البيئة  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q55" value="forums"> ‌أ.	أسفل المشهد  </label>
+        <label class="answer-option"><input type="radio" name="q55" value="paint">  ‌ب.	أعلى المشهد  </label>
+        <label class="answer-option"><input type="radio" name="q55" value="true"> ‌ج.	أمام المشهد   </label>
+        <label class="answer-option"><input type="radio" name="q55" value="excel">  ‌د.	خلف المشهد  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">	أي مما يلي يستخدم لمضاعفة عدد الكائن من القائمة المنسدلة  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q56" value="true">  ‌أ.	Duplicate </label>
+        <label class="answer-option"><input type="radio" name="q56" value="paint">  ‌ب.	cut  </label>
+        <label class="answer-option"><input type="radio" name="q56" value="excel">  ‌ج.	Copy  </label>
+        <label class="answer-option"><input type="radio" name="q56" value="excel">  ‌د.	plus  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">	يسمح برنامج cospaces Edu بإضافة ملفات فيديو ذات الامتداد  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q57" value="forums">  ‌أ.	Wav </label>
+        <label class="answer-option"><input type="radio" name="q57" value="paint">  ‌ب.	flv  </label>
+        <label class="answer-option"><input type="radio" name="q57" value="true">  ‌ج.	Mp4  </label>
+        <label class="answer-option"><input type="radio" name="q57" value="excel">  ‌د.	swf  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">	أي الأوامر الأتية يستخدم لإنشاء مهمة داخل الصف الافتراضي  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q58" value="true">  ‌أ.	Create Task </label>
+        <label class="answer-option"><input type="radio" name="q58" value="paint">  ‌ب.	Edit Task </label>
+        <label class="answer-option"><input type="radio" name="q58" value="excel">  ‌ج.	Delete Task </label>
+        <label class="answer-option"><input type="radio" name="q58" value="excel">  ‌د.	Plus Task </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> يوفر تطبيق CoSpaces Edu بيئة ثلاثية الأبعاد من خلال الدمج  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q59" value="forums"> ‌أ.	الانغماسى  </label>
+        <label class="answer-option"><input type="radio" name="q59" value="paint">  ‌ب.	شبة الانغماسى  </label>
+        <label class="answer-option"><input type="radio" name="q59" value="excel">  ‌ج.	الانغماسى الكامل  </label>
+        <label class="answer-option"><input type="radio" name="q59" value="true">  ‌د.	كل ما سبق  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  أي مما يلي يستخدم لإضافة مشهد جديد للبيئة  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q60" value="true"> ‌أ.	new cospaces  </label>
+        <label class="answer-option"><input type="radio" name="q60" value="paint">  ‌ب.	new classes  </label>
+        <label class="answer-option"><input type="radio" name="q60" value="excel">  ‌ج.	new room  </label>
+        <label class="answer-option"><input type="radio" name="q60" value="excel">  ‌د.	new scene  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  لإضافة تأثير على المشهد    </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q61" value="forums"> ‌أ.	Filters  </label>
+        <label class="answer-option"><input type="radio" name="q61" value="true">  ‌ب.	effects  </label>
+        <label class="answer-option"><input type="radio" name="q61" value="excel">  ‌ج.	Floor image  </label>
+        <label class="answer-option"><input type="radio" name="q61" value="excel"> ‌د.	block   </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  أي القوائم الأتية يستخدم لإضافة خلفية موسيقية للبيئة  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q62" value="true"> ‌ه.	Library  </label>
+        <label class="answer-option"><input type="radio" name="q62" value="paint">  ‌و.	Environment  </label>
+        <label class="answer-option"><input type="radio" name="q62" value="excel">  ‌ز.	Upload  </label>
+        <label class="answer-option"><input type="radio" name="q62" value="excel"> ‌ح.	Download   </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> يسمح برنامج cospaces Edu بإضافة الصور ذات الامتداد   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q63" value="forums"> ‌أ.	png  </label>
+        <label class="answer-option"><input type="radio" name="q63" value="paint">  ‌ب.	gif  </label>
+        <label class="answer-option"><input type="radio" name="q63" value="excel">  ‌ج.	jpg  </label>
+        <label class="answer-option"><input type="radio" name="q63" value="true">  ‌د.	كل ما سبق  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> أي مما يلي يستخدم لإزاحة العناصر داخل البيئة   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q64" value="forums"> ‌أ.	home  </label>
+        <label class="answer-option"><input type="radio" name="q64" value="paint">  ‌ب.	sniping  </label>
+        <label class="answer-option"><input type="radio" name="q64" value="excel">  ‌ج.	align  </label>
+        <label class="answer-option"><input type="radio" name="q64" value="true">  ‌د.	direction  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">   يمكن إضافة صوت إلى البيئة عن بالنقر على sound من تبويب  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q65" value="forums"> ‌أ.	Media  </label>
+        <label class="answer-option"><input type="radio" name="q65" value="true">  ‌ب.	Audio  </label>
+        <label class="answer-option"><input type="radio" name="q65" value="excel">  ‌ج.	Sound  </label>
+        <label class="answer-option"><input type="radio" name="q65" value="excel">  ‌د.	Background  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> بأي القوائم الأتية يتم نشر مشروعك بعد الانتهاء منه في المعرض  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q66" value="forums">  ‌أ.	Play </label>
+        <label class="answer-option"><input type="radio" name="q66" value="paint">  ‌ب.	Enter  </label>
+        <label class="answer-option"><input type="radio" name="q66" value="true">  ‌ج.	Publish  </label>
+        <label class="answer-option"><input type="radio" name="q66" value="excel">  ‌د.	watch  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  أي العبارات الأتية تعد من أهمية بيئات التعلم الافتراضية ثلاثية الابعاد   </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q67" value="true">  ‌أ.	تقديم التعليم بصورة مشوقة </label>
+        <label class="answer-option"><input type="radio" name="q67" value="paint">  ‌ب.	التفاعلية  </label>
+        <label class="answer-option"><input type="radio" name="q67" value="excel">  ‌ج.	المرونة  </label>
+        <label class="answer-option"><input type="radio" name="q67" value="excel">   ‌د.	التنظيم </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text"> أي من الأدوات الأتية يمكنك من تغير الأفتار الخاص بك  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q68" value="forums"> ‌أ.	Full name  </label>
+        <label class="answer-option"><input type="radio" name="q68" value="paint">  ‌ب.	image  </label>
+        <label class="answer-option"><input type="radio" name="q68" value="true">  ‌ج.	User icon  </label>
+        <label class="answer-option"><input type="radio" name="q68" value="excel">  ‌د.	picture  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">   أي من الأوامر الأتية يستخدم لفك دمج الكائنات  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q69" value="forums"> ‌أ.	Group  </label>
+        <label class="answer-option"><input type="radio" name="q69" value="paint">  ‌ب.	delete  </label>
+        <label class="answer-option"><input type="radio" name="q69" value="true">   ‌ج.	Ungroup </label>
+        <label class="answer-option"><input type="radio" name="q69" value="excel">  ‌د.	cut  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">  أي القوائم الأتية تستخدم لإضافة filters إلى البيئة  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q70" value="forums"> ‌أ.	Environment  </label>
+        <label class="answer-option"><input type="radio" name="q70" value="true">  ‌ب.	effects  </label>
+        <label class="answer-option"><input type="radio" name="q70" value="excel">  ‌ج.	Upload  </label>
+        <label class="answer-option"><input type="radio" name="q70" value="excel">  ‌د.	library  </label>
+
+      </div>
+    </div>
+    <div class="question-card">
+      <p class="question-text">   أي الأدوات الأتية تستخدم لبرمجة الكائنات  </p>
+      <div class="answers">
+        <label class="answer-option"><input type="radio" name="q71" value="forums"> ‌أ.	Action  </label>
+        <label class="answer-option"><input type="radio" name="q71" value="paint">  ‌ب.	Material  </label>
+        <label class="answer-option"><input type="radio" name="q71" value="true">  ‌ج.	Code  </label>
+        <label class="answer-option"><input type="radio" name="q71" value="excel">  ‌د.	Transform  </label>
+
+      </div>
+    </div>
+
+    <!-- أسئلة بخيارات صور -->
+    <div class="question-card">
+      <p class="question-text"> 	أي الأدوات الأتية تستخدم للتحكم في حجم الكائنات </p>
+      <div class="image-options">
+        <label class="img-option">
+          <input type="radio" name="q77" value="true">
+          <img src="photo/images/m1-1.jpg" alt="Teams">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q77" value="word">
+          <img src="photo/images/m1-2.jpg" alt="Word">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q77" value="excel">
+          <img src="photo/images/m1-3.jpg" alt="Excel">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q77" value="excel">
+          <img src="photo/images/m1-4.jpg" alt="Excel">
+        </label>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="question-text"> 	أي الأدوات الأتية تستخدم لتحريك الكاميرا لأعلى ولأسفل</p>
+      <div class="image-options">
+        <label class="img-option">
+          <input type="radio" name="q78" value="classroom">
+          <img src="photo/images/m1-1.jpg" alt="Classroom">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q78" value="drive">
+          <img src="photo/images/m1-2.jpg" alt="Drive">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q78" value="meet">
+          <img src="photo/images/m1-3.jpg" alt="Meet">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q78" value="true">
+          <img src="photo/images/m1-4.jpg" alt="Meet">
+        </label>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="question-text"> 	أي من الأدوات التالية تستخدم لإخفاء الكائن واظهاره </p>
+      <div class="image-options">
+        <label class="img-option">
+          <input type="radio" name="q79" value="zoom">
+          <img src="photo/images/m1-1.jpg" alt="Zoom">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q79" value="skype">
+          <img src="photo/images/m1-2.jpg" alt="Skype">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q79" value="teams">
+          <img src="photo/images/m1-3.jpg" alt="Teams">
+        </label>
+        <label class="img-option">
+          <input type="radio" name="q79" value="true">
+          <img src="photo/images/m1-4.jpg" alt="Teams">
+        </label>
+      </div>
+    </div>
+
+    <button type="button" id="submit-btn">إرسال</button>
+  </form>
+
+  <div id="result-message" class="result"></div>
+</div>
+
+<!-- 🔹 CSS -->
+<style>
+  #tab3 {
+    padding: 20px;
+    direction: rtl;
+  }
+
+  .test-title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #2c3e50;
+  }
+
+  .question-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+  }
+  .question-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .question-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 12px;
+  }
+
+  .answers {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .answer-option {
+    background: #f5f5f5;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+  }
+  .answer-option:hover {
+    background: #e0f7fa;
+  }
+
+  .image-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .img-option img {
+    width: 100px;
+    height: 100px;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .img-option input[type="radio"]:checked + img {
+    border-color: #4CAF50;
+    box-shadow: 0 0 10px #4CAF50;
+  }
+
+  #submit-btn {
+    display: block;
+    margin: 20px auto;
+    background: #4CAF50;
+    color: white;
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  #submit-btn:hover {
+    background: #45a049;
+  }
+
+  .result {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+
+</style>
+
+<style>
+  .tab.disabled {
+    opacity: 0.5;
+    background: #ddd !important;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const submitBtn = document.getElementById('submit-btn');
+    const resultMsg = document.getElementById('result-message');
+    const modulesTab = document.querySelector('.tab[data-target="tab4"]');
+
+    if (!modulesTab) {
+      console.warn('لم أجد عنصر الموديولات (.tab[data-target="tab4"]) في الـ DOM.');
+      return;
+    }
+
+    modulesTab.classList.add('disabled');
+    modulesTab.setAttribute('aria-disabled', 'true');
+
+    modulesTab.addEventListener('click', (e) => {
+      if (modulesTab.classList.contains('disabled')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert('⚠️ أجب على الاختبار القبلي أولًا.');
+        return false;
+      }
+    }, true);
+    submitBtn.addEventListener('click', () => {
+      const form = document.getElementById('pretest-form');
+      const correctAnswers = {
+        q1: "true",
+        q2: "true",
+        q3: "true",
+        q4: "true",
+        q5: "true",
+        q6: "true",
+        q7: "true",
+        q8: "true",
+        q9: "true",
+        q10: "true",
+        q11: "true",
+        q12: "true",
+        q13: "true",
+        q14: "true",
+        q15: "true",
+        q16: "true",
+        q17: "true",
+        q18: "true",
+        q19: "true",
+        q20: "true",
+        q21: "true",
+        q22: "true",
+        q23: "true",
+        q24: "true",
+        q25: "true",
+        q26: "true",
+        q27: "true",
+        q28: "true",
+        q29: "true",
+        q30: "true",
+        q31: "true",
+        q32: "true",
+        q33: "true",
+        q34: "true",
+        q35: "true",
+        q36: "true",
+        q37: "true",
+        q38: "true",
+        q39: "true",
+        q40: "true",
+        q41: "true",
+        q42: "true",
+        q43: "true",
+        q44: "true",
+        q45: "true",
+        q46: "true",
+        q47: "true",
+        q48: "true",
+        q49: "true",
+        q50: "true",
+        q51: "true",
+        q52: "true",
+        q53: "true",
+        q54: "true",
+        q55: "true",
+        q56: "true",
+        q57: "true",
+        q58: "true",
+        q59: "true",
+        q60: "true",
+        q61: "true",
+        q62: "true",
+        q63: "true",
+        q64: "true",
+        q65: "true",
+        q66: "true",
+        q67: "true",
+        q68: "true",
+        q69: "true",
+        q70: "true",
+        q71: "true",
+        q72: "true",
+        q73: "true",
+        q74: "true",
+        q75: "true",
+        q76: "true",
+        q77: "true",
+        q78: "true",
+        q79: "true",
+      };
+
+      let score = 0;
+      let total = Object.keys(correctAnswers).length;
+
+      for (let key in correctAnswers) {
+        const selected = form.querySelector(`input[name="${key}"]:checked`);
+        if (selected && selected.value === correctAnswers[key]) {
+          score++;
+        }
+      }
+
+      const percentage = (score / total) * 100;
+
+      if (percentage > 50) {
+        resultMsg.style.color = 'green';
+        resultMsg.textContent = `درجتك ${Math.round(percentage)}% ✅ لست بحاجة لدراسة محتوى البيئة التعليمية.`;
+      } else {
+        resultMsg.style.color = 'red';
+        resultMsg.textContent = `درجتك ${Math.round(percentage)}% ❌ يجب عليك دراسة محتوى البيئة التعليمية.`;
+      }
+
+      modulesTab.classList.remove('disabled');
+      modulesTab.removeAttribute('aria-disabled');
+     
+    });
+  });
+</script>
+
+
+                  <!-- ===== 5 ===== -->
+
+      <div id="tab5" class="tab-content">
+       الأختبار البعدي
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const contents = document.querySelectorAll(".tab-content");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        // إزالة التفعيل عن جميع التبويبات
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        // إخفاء كل المحتويات
+        contents.forEach(c => c.classList.remove("active"));
+
+        // عرض محتوى التبويب المحدد
+        const target = document.getElementById(tab.dataset.target);
+        target.classList.add("active");
+      });
+    });
+  </script>
+  <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // نقرأ قيمة التبويب من الرابط
+    const params = new URLSearchParams(window.location.search);
+    const targetTab = params.get('tab');
+
+    if (targetTab) {
+      // إلغاء تفعيل كل التبويبات
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+      // تفعيل التبويب المطلوب
+      const content = document.getElementById(targetTab);
+      const tabBtn = document.querySelector(`.tab[data-target='${targetTab}']`);
+
+      if (content && tabBtn) {
+        content.classList.add('active');
+        tabBtn.classList.add('active');
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

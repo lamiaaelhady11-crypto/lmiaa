@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لوحة موديول تفاعلي — Sidebar + Top Tabs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --glass: rgba(255,255,255,0.08);
+      --accent1: #00f5ff;
+      --accent2: #ff00c8;
+      --bg-1: #0f2027;
+      --bg-2: #203a43;
+      --bg-3: #2c5364;
+      --glass-strong: rgba(255,255,255,0.12);
+      --card-bg: #ffffff;
+      --card-text: #1f2937;
+      --sidebar-w: 320px;
+    }
+
+    /* ===== الإعدادات العامة ===== */
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Cairo",sans-serif;transition:all 0.28s cubic-bezier(.2,.9,.2,1);}
+    html,body{height:100%;}
+    body{
+      background:linear-gradient(135deg,var(--bg-1),var(--bg-2),var(--bg-3));
+      color: #fff;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      gap:5px;
+      padding:1px;
+    }
+
+    /* ===== الهيدر ===== */
+    header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;    
+  align-items: center;
+  padding: 20px 20px;
+  background: linear-gradient(to left, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+  backdrop-filter: blur(15px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+  border-bottom: 3px solid rgba(0,245,255,0.4);
+  border-radius: 0 0 25px 25px;       
+  animation: slideDown 1.3s ease;
+  direction: rtl;                       
+  position: sticky;                  
+  top: 0;
+  z-index: 1000;
+}
+
+/* شعارات الهيدر */
+header img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px #00f5ff);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+header img:hover {
+  transform: scale(1.1) rotate(6deg);
+  filter: drop-shadow(0 0 16px #ff00c8);
+}
+
+/* النص أو العنوان في المنتصف */
+header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(to right, #00f5ff, #ff00c8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 1.5s ease;
+  margin: 0;
+}
+
+/* زر خاص (مثلاً تسجيل الدخول أو العودة للرئيسية) */
+header .cta-btn {
+  padding: 10px 25px;
+  background: linear-gradient(to right, #00f5ff, #ff00c8);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+header .cta-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(to right, #ff00c8, #00f5ff);
+}
+
+/* أنيميشن الهيدر */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+    /* ===== شريط التبويبات ===== */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      border-radius: 0 0 20px 20px;
+      animation: fadeInUp 1.3s ease;
+    }
+
+    .tab {
+      padding: 15px 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #555;
+      position: relative;
+    }
+
+    .tab:hover {
+      color: #00b5ff;
+    }
+
+    .tab.active {
+      color: #ff00c8;
+    }
+
+    .tab::after {
+      content: '';
+      position: absolute;
+      right: 50%;
+      bottom: 0;
+      transform: translateX(50%);
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(to right, #00f5ff, #ff00c8);
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    .tab.active::after {
+      width: 70%;
+    }
+    /* ===== الحاوية الأساسية ===== */
+    .wrap{display:flex;gap:22px;align-items:flex-start;max-width:1300px;margin:0 auto;width:100%;}
+
+    /* ===== الشريط الجانبي ===== */
+    .sidebar{
+      width:var(--sidebar-w);min-height:520px;padding:22px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      box-shadow:0 12px 40px rgba(2,6,23,0.55);border:1px solid rgba(255,255,255,0.03);
+      display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden
+    }
+
+    .step{display:flex;flex-direction:row;gap:12px;align-items:center;padding:12px;border-radius:12px;cursor:pointer;user-select:none}
+    .step .num{min-width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));display:grid;place-items:center;font-weight:800}
+    .step .title{font-weight:700}
+    .step:hover{transform:translateX(-6px)}
+
+    .step.locked{opacity:0.35;cursor:not-allowed}
+    .step.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#081019;box-shadow:0 8px 24px rgba(0,0,0,0.35)}
+    .step.completed{outline:3px solid rgba(0,245,255,0.06)}
+
+    .sidebar .meta{font-size:0.85rem;color:rgba(255,255,255,0.6);margin-top:8px}
+
+    /* ===== شريط التبويبات العلوي (داخل البطاقه البيضاء) ===== */
+    .main-card{flex:1;background:var(--card-bg);color:var(--card-text);padding:22px;border-radius:16px;box-shadow:0 18px 80px rgba(2,6,23,0.45);min-height:520px}
+
+    nav.top-tabs{display:flex;gap:8px;border-radius:12px;padding:8px 10px;background:linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.02));margin-bottom:18px}
+    .tab{padding:10px 18px;border-radius:11px;font-weight:700;cursor:pointer;color:rgba(31,41,55,0.7)}
+    .tab:focus{outline:2px solid rgba(0,0,0,0.06)}
+    .tab.inactive{opacity:0.45}
+    .tab.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#041018;box-shadow:0 8px 24px rgba(0,0,0,0.12);transform:translateY(-2px)}
+
+    /* ===== صندوق المحتوى ===== */
+    .content-area{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(245,245,245,0.98), rgba(240,240,255,0.98));min-height:320px;color:var(--card-text);overflow:auto}
+
+    .tab-content{display:none;opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,.9,.2,1)}
+    .tab-content.show{display:block;opacity:1;transform:translateY(0)}
+
+    /* ===== شريط الإجراءات أسفل المحتوى ===== */
+    .actions{display:flex;gap:10px;justify-content:flex-start;margin-top:18px}
+    .btn{padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#041018}
+    .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+
+    /* ===== تحسينات مرئية حديثة ===== */
+    .glow{position:absolute;right:-120px;top:-60px;width:260px;height:260px;background:radial-gradient(circle at 30% 30%, rgba(0,245,255,0.08), rgba(255,0,200,0.03));filter:blur(60px);transform:rotate(12deg);pointer-events:none}
+
+    /* ===== تفاعلات JS المتقدمة ===== */
+    .progress-line{height:6px;border-radius:999px;background:linear-gradient(90deg, rgba(0,245,255,0.08), rgba(255,0,200,0.08));margin-top:12px;overflow:hidden}
+    .progress-line > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent1),var(--accent2));transition:width .6s cubic-bezier(.2,.9,.2,1)}
+
+    /* ===== استجابة ===== */
+    @media(max-width:1000px){.wrap{flex-direction:column}.sidebar{width:100%;display:flex;flex-direction:row;gap:8px;overflow:auto;padding:12px}.step{min-width:180px;flex:0 0 auto}.main-card{width:100%}}
+
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+    /* أنيميشن الهيدر */
+    @keyframes headerIn{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+
+  </style>
+</head>
+<body>
+
+  <header>
+  <!-- الصورة اليسرى -->
+  <img src="photo/الجامعه.png" 
+       alt="شعار يسار" />
+
+  <!-- الصورة الوسطى -->
+  <img src="photo/القسم.png" 
+       alt="شعار وسط" />
+
+  <!-- الصورة اليمنى -->
+  <img src="photo/الكليه.png" 
+       alt="شعار يمين" />
+</header>
+
+    <nav>
+  <div class="tab" onclick="goToTab('tab1')">الرئيسية</div>
+  <div class="tab" onclick="goToTab('tab2')">أسلوب التعلم المفضل</div>
+  <div class="tab" onclick="goToTab('tab3')">الاختبار القبلي</div>
+  <div class="tab" onclick="goToTab('tab4')">الموديولات</div>
+  <div class="tab" onclick="goToTab('tab5')">الاختبار البعدي</div>
+  <div class="tab" onclick="goToTab('tab6')">مقياس التلكؤ الأكاديمي</div>
+  <div class="tab" onclick="goToTab('tab7')">تواصل معنا</div>
+</nav>
+
+  <div class="wrap">
+
+    <aside class="sidebar" aria-label="قائمة التبويبات الجانبية">
+      <div class="glow" aria-hidden="true"></div>
+
+      <div class="meta">اتبع الترتيب — لا يمكن تخطي خطوة قبل إكمال السابقة</div>
+
+      <div class="progress-line" aria-hidden="true"><i></i></div>
+
+      <!-- sidebar steps -->
+      <div class="steps" style="margin-top:10px">
+        <div class="step" data-index="0" role="button" tabindex="0">
+          <div class="num">1</div>
+          <div>
+            <div class="title">أهداف الموديول</div>
+            <div class="desc" style="font-size:.85rem;color:rgba(255,255,255,0.6)">تعرف على مخرجات التعلم</div>
+          </div>
+        </div>
+
+        <div class="step locked" data-index="1" role="button" tabindex="-1">
+          <div class="num">2</div>
+          <div>
+            <div class="title">اختبار قبلي</div>
+            <div class="desc" style="font-size:.85rem;color:rgba(255,255,255,0.6)">اسئلة سريعة لتقييم البداية</div>
+          </div>
+        </div>
+
+        <div class="step locked" data-index="2" role="button" tabindex="-1">
+          <div class="num">3</div>
+          <div>
+            <div class="title">المحتوى</div>
+            <div class="desc" style="font-size:.85rem;color:rgba(255,255,255,0.6)">محتوى الموديول الرئيسي</div>
+          </div>
+        </div>
+
+        <div class="step locked" data-index="3" role="button" tabindex="-1">
+          <div class="num">4</div>
+          <div>
+            <div class="title">النشاط</div>
+            <div class="desc" style="font-size:.85rem;color:rgba(255,255,255,0.6)">نشاط تفاعلي تطبيقي</div>
+          </div>
+        </div>
+
+        <div class="step locked" data-index="4" role="button" tabindex="-1">
+          <div class="num">5</div>
+          <div>
+            <div class="title">اختبار بعدي</div>
+            <div class="desc" style="font-size:.85rem;color:rgba(255,255,255,0.6)">تقييم نهاية الموديول</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="main-card" aria-live="polite">
+
+      <nav class="top-tabs" role="tablist" aria-label="تبويبات الموديول">
+        <div class="tab active" data-index="0" role="tab" aria-selected="true">أهداف الموديول</div>
+        <div class="tab inactive" data-index="1" role="tab" aria-selected="false">اختبار قبلي</div>
+        <div class="tab inactive" data-index="2" role="tab" aria-selected="false">المحتوى</div>
+        <div class="tab inactive" data-index="3" role="tab" aria-selected="false">النشاط</div>
+        <div class="tab inactive" data-index="4" role="tab" aria-selected="false">اختبار بعدي</div>
+      </nav>
+
+      <section class="content-area">
+         
+
+        <!-- ===== أهداف الموديول  ===== -->
+        <article class="tab-content show" data-index="0" id="content-0">
+          <h3>أهداف الموديول الثالث</h3>
+          <p>1- يتعرف على واجهة برنامج cospaces edu </p>
+          <p>2-  يطبق خطوات تغير وتعديل الحساب </p>
+          <p>3-  يحدد لغة البرنامج التي يستخدمها </p>
+          <p>4-  يتعرف على القوائم الرئيسية للبرنامج  </p>
+          <p>5-  يتحكم في نافذة العرض </p>
+          <p>6-  يجيد استخدام الأدوات الرئيسية للبرنامج </p>
+          <p>7-  يفرق بين قوائم ضبط إعدادات البرنامج </p>
+          <div style="margin-top:18px;display:flex;gap:10px">
+            <button class="btn primary" data-action="complete" data-index="0"> تم أكمال القراءة </button>
+            <button class="btn ghost" data-action="next" data-index="0">اذهب للاختبار القبلي</button>
+          </div>
+        </article>
+        <!-- ========== ==========  ==========  ==========  ==========  ==========  ==========  -->
+
+        <!-- ===== الأختبار القبلي  ===== -->
+        <article class="tab-content" data-index="1" id="content-1">
+  <h3 style="text-align:center;margin-bottom:20px;">📘 الاختبار القبلي</h3>
+  <form id="pretest-form" class="quiz-form">
+    <ol>
+      <li class="question-card">
+        <p>واجهة برنامج CoSpaces EDU تحتوي على القوائم والأدوات الرئيسية.</p>
+        <label><input type="radio" name="q1" value="true"> صح</label>
+        <label><input type="radio" name="q1" value="false"> خطأ</label>
+      </li>
+
+      <li class="question-card">
+        <p> يمكن للمستخدم تغيير وتعديل حسابه من خلال إعدادات البرنامج. </p>
+        <label><input type="radio" name="q2" value="true"> صح</label>
+        <label><input type="radio" name="q2" value="false"> خطأ</label>
+      </li>
+
+      <li class="question-card">
+        <p> لا يمكن تغيير لغة برنامج CoSpaces EDU بعد تثبيته. </p>
+        <label><input type="radio" name="q3" value="true"> صح</label>
+        <label><input type="radio" name="q3" value="false"> خطأ</label>
+      </li>
+
+      <li class="question-card">
+        <p> من خلال القوائم الرئيسية في البرنامج يمكن التحكم في نافذة العرض.</p>
+        <label><input type="radio" name="q4" value="true"> صح</label>
+        <label><input type="radio" name="q4" value="false"> خطأ</label>
+      </li>
+
+      <li class="question-card">
+        <p> يستطيع المستخدم التمييز بين قوائم ضبط الإعدادات المختلفة في البرنامج. </p>
+        <label><input type="radio" name="q5" value="true"> صح</label>
+        <label><input type="radio" name="q5" value="false"> خطأ</label>
+      </li>
+    </ol>
+
+    <div style="margin-top:18px;display:flex;justify-content:center;">
+      <button type="submit" class="btn primary">إرسال</button>
+    </div>
+  </form>
+  <p id="pretest-result" style="margin-top:15px;font-weight:bold;text-align:center;"></p>
+</article>
+
+<style>
+  .quiz-form {
+    max-width: 700px;
+    margin: auto;
+  }
+
+  .question-card {
+    background: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+  }
+
+  .question-card:hover {
+    background: #eef6ff;
+    transform: scale(1.02);
+  }
+
+  .question-card p {
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .question-card label {
+    display: inline-block;
+    margin-right: 15px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .btn.primary {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .btn.primary:hover {
+    background: #0056b3;
+  }
+</style>
+
+<script>
+document.getElementById("pretest-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const correctAnswers = { q1:"true", q2:"false", q3:"true", q4:"true", q5:"false" };
+  let score = 0;
+  let total = Object.keys(correctAnswers).length;
+  for (let q in correctAnswers) {
+    let answer = document.querySelector(`input[name="${q}"]:checked`);
+    if (answer && answer.value === correctAnswers[q]) score++;
+  }
+
+  let percentage = (score / total) * 100;
+  let resultEl = document.getElementById("pretest-result");
+
+  if (percentage >= 50) {
+    resultEl.innerHTML = "🎉 لقد حصلت على " + percentage.toFixed(0) + "% - لا داعي لدراسة محتوى الموديول. سيتم نقلك الآن إلى Module 2.";
+    setTimeout(() => { window.location.href = "module4.html"; }, 2500);
+  } else {
+    resultEl.innerHTML = "⚠️ لقد حصلت على " + percentage.toFixed(0) + "% - سيتم نقلك الآن لدراسة محتوى الموديول.";
+    setTimeout(() => {
+  const targetIndex = 2; // تبويب المحتوى
+
+  const forceActivateTab = (index) => {
+    // شريط علوي
+    document.querySelectorAll('.tab').forEach(t => {
+      const i = +t.dataset.index;
+      t.classList.toggle('active', i === index);
+      t.classList.toggle('inactive', i !== index);
+      t.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      t.setAttribute('tabindex', i > index ? '-1' : '0');
+    });
+
+    // الشريط الجانبي
+    document.querySelectorAll('.sidebar .step').forEach(s => {
+      const i = +s.dataset.index;
+      s.classList.toggle('active', i === index);
+      s.classList.toggle('locked', i > index);
+      s.classList.toggle('completed', i < index);
+      s.setAttribute('aria-disabled', i > index ? 'true' : 'false');
+      s.setAttribute('tabindex', i > index ? '-1' : '0');
+    });
+
+    // المحتويات
+    const contents = Array.from(document.querySelectorAll('.tab-content'));
+    contents.forEach(c => {
+      const i = +c.dataset.index;
+      if (i === index) c.classList.add('show'); else c.classList.remove('show');
+    });
+
+    // شريط التقدم 
+    const progressBar = document.querySelector('.progress-line > i');
+    if (progressBar && contents.length) {
+      const pct = Math.round((index + 1) / contents.length * 100);
+      progressBar.style.width = pct + '%';
+    }
+  };
+
+  const tryViaModuleFlow = () => {
+    try {
+      if (window.__moduleFlow && typeof window.__moduleFlow.unlock === 'function' && typeof window.__moduleFlow.goto === 'function') {
+        window.__moduleFlow.unlock(targetIndex);
+        window.__moduleFlow.goto(targetIndex);
+        console.log('[pretest] navigated via __moduleFlow.unlock + goto');
+        return true;
+      }
+    } catch (err) { console.error(err); }
+    return false;
+  };
+
+  const tryClickCompleteButton = () => {
+   
+    const btnCandidates = [
+      document.querySelector('[data-action][data-index="' + (targetIndex - 1) + '"]'),
+      document.querySelector('[data-action][data-index="1"]'),
+      document.querySelector('[data-action]')
+    ];
+    const btn = btnCandidates.find(x => x);
+    if (btn) {
+      btn.click();
+      console.log('[pretest] clicked a [data-action] button to try unlocking');
+      return true;
+    }
+    return false;
+  };
+
+ 
+  if (tryViaModuleFlow()) return;
+
+  if (tryClickCompleteButton()) {
+    setTimeout(() => {
+      if (!tryViaModuleFlow()) { 
+        forceActivateTab(targetIndex);
+        console.log('[pretest] fallback: forced UI update to show content ' + targetIndex);
+      }
+    }, 200); 
+    return;
+  }
+
+  
+  forceActivateTab(targetIndex);
+  console.log('[pretest] fallback: forced UI update to show content ' + targetIndex);
+}, 2500);
+    }
+    });
+</script>
+
+        <!-- ========== ==========  ==========  ==========  ==========  ==========  ==========  -->
+        
+        
+        <!-- =====  المحتوي التعليمي ===== -->
+        <article class="tab-content scrollable-content" data-index="2" id="content-2">
+  <h2>📘 المحتوى التعليمي</h2>
+  <p style="font-size:1.1rem;color:#555;">
+    في هذه الوحدة سنتعرف على واجهة برنامج <strong>CoSpaces Edu</strong>،
+    ونتعلم كيفية التحكم في نافذة العرض، وتغيير الحساب واللغة، 
+    بالإضافة إلى استكشاف القوائم الرئيسية وأدوات البرنامج وضبط الإعدادات.
+  </p>
+
+  <!-- الهدف 1 -->
+  <section class="lesson-section">
+    <h3>1️⃣ التعرف على واجهة برنامج CoSpaces Edu</h3>
+    <p>
+      عند تشغيل برنامج <strong>CoSpaces Edu</strong> ستظهر لك واجهة رئيسية
+      تحتوي على القوائم، أدوات التصميم، ونافذة العرض ثلاثية الأبعاد.
+      <ul style="line-height:1.8;">
+        <li>الواجهة مقسّمة إلى شريط علوي وأيقونات سريعة.</li>
+        <li>شريط جانبي يضم القوائم والأدوات الإضافية.</li>
+        <li>نافذة العرض لعرض المشاريع أثناء العمل.</li>
+      </ul>
+    </p>
+    <img src="photo/unit3/m1.jpg" 
+         alt="واجهة CoSpaces Edu" style="max-width:100%;border-radius:10px;margin-top:10px;">
+  </section>
+
+  <!-- الهدف 2 -->
+  <section class="lesson-section">
+    <h3>2️⃣ تطبيق خطوات تغيير وتعديل الحساب</h3>
+    <p>
+      لتغيير أو تعديل بيانات حسابك:
+      <ol>
+        <li>انقر على أيقونة الملف الشخصي في أعلى الشاشة.</li>
+        <li>اختر "الإعدادات" ثم "تعديل الحساب".</li>
+        <li>يمكنك تغيير البريد الإلكتروني أو كلمة المرور أو صورة الملف الشخصي.</li>
+        <li>اضغط "حفظ" لتطبيق التعديلات.</li>
+      </ol>
+    </p>
+    <img src="photo/unit3/m2.jpg" 
+         alt="تعديل الحساب في CoSpaces Edu" style="max-width:100%;border-radius:10px;margin-top:10px;">
+  </section>
+
+  <!-- الهدف 3 -->
+  <section class="lesson-section">
+    <h3>3️⃣ تحديد لغة البرنامج</h3>
+    <p>
+      يدعم <strong>CoSpaces Edu</strong> عدة لغات لتناسب جميع المستخدمين:
+      <ol>
+        <li>اذهب إلى "الإعدادات" من شريط القوائم.</li>
+        <li>اختر "اللغة" من القائمة المنسدلة.</li>
+        <li>حدّد اللغة المناسبة (مثل العربية أو الإنجليزية).</li>
+        <li>اضغط "تأكيد" لتطبيق التغيير.</li>
+      </ol>
+    </p>
+    <img src="photo/unit3/m3.jpg" 
+         alt="تغيير لغة البرنامج" style="max-width:100%;border-radius:10px;margin-top:10px;">
+  </section>
+
+  <!-- الهدف 4 -->
+  <section class="lesson-section">
+    <h3>4️⃣ التعرف على القوائم الرئيسية للبرنامج</h3>
+    <p>
+      القوائم الرئيسية توفر وصولًا سريعًا للأدوات والخيارات:
+      <ul style="line-height:1.8;">
+        <li><strong>ملف:</strong> لإنشاء وحفظ المشاريع.</li>
+        <li><strong>إدراج:</strong> لإضافة الكائنات والعناصر.</li>
+        <li><strong>عرض:</strong> للتحكم في كيفية عرض المشروع.</li>
+        <li><strong>الإعدادات:</strong> لضبط الحساب واللغة والتفضيلات الأخرى.</li>
+      </ul>
+    </p>
+    <img src="photo/unit3/m4.jpg" 
+         alt="القوائم الرئيسية في CoSpaces Edu" style="max-width:100%;border-radius:10px;margin-top:10px;">
+  </section>
+
+  <!-- الهدف 5 -->
+  <section class="lesson-section">
+    <h3>5️⃣ التحكم في نافذة العرض</h3>
+    <p>
+      نافذة العرض هي المساحة التي يظهر فيها المشروع ثلاثي الأبعاد:
+      <ul style="line-height:1.8;">
+        <li>استخدم أزرار التكبير والتصغير لتغيير حجم المشهد.</li>
+        <li>اسحب بالفأرة أو استخدم لوحة اللمس لتدوير العرض.</li>
+        <li>يمكنك النقر على الكائنات لتحديدها أو تعديل خصائصها.</li>
+      </ul>
+    </p>
+    <img src="photo/unit3/m6.jpg" 
+         alt="نافذة العرض في CoSpaces Edu" style="max-width:100%;border-radius:10px;margin-top:10px;">
+  </section>
+
+  <!-- الهدف 6 -->
+  <section class="lesson-section">
+    <h3>6️⃣ استخدام الأدوات الرئيسية</h3>
+    <p>
+      الأدوات الرئيسية تساعدك في بناء وتحرير المشاهد بسهولة:
+      <ul style="line-height:1.8;">
+        <li>أداة التحريك: لتحريك العناصر داخل المشهد.</li>
+        <li>أداة التدوير: لتغيير زاوية العناصر.</li>
+        <li>أداة تغيير الحجم: لتكبير أو تصغير العناصر.</li>
+        <li>أداة النسخ والحذف: لإدارة الكائنات بسرعة.</li>
+      </ul>
+    </p>
+    <img src="photo/unit3/m2.jpg" 
+         alt="الأدوات الرئيسية في CoSpaces Edu" style="max-width:100%;border-radius:10px;margin-top:10px;">
+  </section>
+
+  <!-- الهدف 7 -->
+  <section class="lesson-section">
+    <h3>7️⃣ التمييز بين قوائم ضبط الإعدادات</h3>
+    <p>
+      يتيح البرنامج إعدادات مختلفة حسب الاستخدام:
+      <ul style="line-height:1.8;">
+        <li><strong>إعدادات الحساب:</strong> لتغيير البريد وكلمة المرور.</li>
+        <li><strong>إعدادات المشروع:</strong> للتحكم في خصائص المشهد والعرض.</li>
+        <li><strong>إعدادات اللغة والتفضيلات:</strong> لتخصيص واجهة البرنامج.</li>
+      </ul>
+    </p>
+    <img src="photo/unit3/m3.jpg" 
+         alt="قوائم الإعدادات في CoSpaces Edu" style="max-width:100%;border-radius:10px;margin-top:10px;">
+  </section>
+
+  <!-- زر إكمال -->
+  <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;">
+    <button class="btn primary" data-action="complete" data-index="2">
+       تم الاطلاع
+    </button>
+  </div>
+  <style>
+    /* منطقة التمرير */
+    .scrollable-content {
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 10px;
+      background: #fdfdfd;
+      border-radius: 12px;
+    }
+
+    /* شريط التمرير */
+    .scrollable-content::-webkit-scrollbar {
+      width: 10px;
+    }
+    .scrollable-content::-webkit-scrollbar-track {
+      background: #f0f0f0;
+      border-radius: 8px;
+    }
+    .scrollable-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      border-radius: 8px;
+    }
+    .scrollable-content::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #2563eb, #1e40af);
+    }
+  </style>
+</article>
+
+
+        <!-- ========== ==========  ==========  ==========  ==========  ==========  ==========  -->
+
+        <!-- =====   النشاط ===== -->
+ 
+<article class="tab-content" data-index="3" id="content-3">
+  <h3>النشاط</h3>
+
+  <div id="activity-container" style="max-width:600px;margin:auto;text-align:center;">
+    
+    <!--  1: إدخال البيانات -->
+    <div id="step-user">
+      <h4>📝 أدخل بياناتك للبدء</h4>
+      <input type="text" id="studentName" placeholder="أدخل اسمك" style="width:80%;padding:8px;margin:8px 0;border-radius:6px;border:1px solid #ccc;">
+      <input type="email" id="studentEmail" placeholder="أدخل بريدك الإلكتروني" style="width:80%;padding:8px;margin:8px 0;border-radius:6px;border:1px solid #ccc;">
+      <br>
+      <button id="startActivityBtn" class="btn primary">التالي</button>
+    </div>
+
+    <!--  2: عرض الأسئلة -->
+    <div id="step-questions" style="display:none;">
+      <h4>📚 أجب عن الأسئلة التالية:</h4>
+      <div id="question-box" style="margin-top:20px;"></div>
+    </div>
+
+    <!-- رسالة النتيجة -->
+    <div id="result-box" style="display:none;margin-top:20px;"></div>
+  </div>
+
+  <!-- صندوق التغذية الراجعة -->
+  <div id="feedback-modal" style="
+      display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+      background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+    <div style="
+        background:#fff; padding:25px; border-radius:12px; max-width:400px; width:90%;
+        text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.3); animation:fadeIn 0.4s ease;">
+      <h3 id="feedback-title" style="margin-bottom:10px; color:#333;"></h3>
+      <p id="feedback-message" style="margin-bottom:20px; font-size:16px;"></p>
+      <button id="close-feedback" style="
+          background:#007bff; color:#fff; padding:8px 18px; border:none;
+          border-radius:8px; cursor:pointer; font-size:15px;">متابعة</button>
+    </div>
+<div style="margin-top:18px;display:flex;gap:10px">
+            <button class="btn primary" data-action="complete" data-index="3">أنتهيت من النشاط</button>
+          </div>
+        </article>
+<style>
+  @keyframes fadeIn {
+    from {opacity:0; transform:translateY(-10px);}
+    to {opacity:1; transform:translateY(0);}
+  }
+  .option-btn:hover {
+    background:#e0e7ff;
+    transition:0.3s;
+  }
+</style>
+
+<!-- إضافة مكتبة Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // إعداد Supabase
+  const SUPABASE_URL = "https://fbritktjaycleucqkejy.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZicml0a3RqYXljbGV1Y3FrZWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkyMjQ1OTIsImV4cCI6MjA3NDgwMDU5Mn0.wVrtsuHjr9O2Cwc75HMMwNvFssJ6Qo1tNeBfDU1nyGk";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // عناصر DOM
+  const stepUser = document.getElementById("step-user");
+  const stepQuestions = document.getElementById("step-questions");
+  const resultBox = document.getElementById("result-box");
+  const questionBox = document.getElementById("question-box");
+
+  // صندوق التغذية الراجعة
+  const feedbackModal = document.getElementById("feedback-modal");
+  const feedbackTitle = document.getElementById("feedback-title");
+  const feedbackMessage = document.getElementById("feedback-message");
+  const closeFeedback = document.getElementById("close-feedback");
+
+  let currentQuestion = 0;
+  let score = 0;
+  let studentName = "";
+  let studentEmail = "";
+  let pendingNext = false;
+
+  // الأسئلة مع الإجابات والتغذية الراجعة
+  const questions = [
+    {
+      text: "1- نافذة العرض في CoSpaces Edu تُمكّنك من مشاهدة المشروع والتفاعل مع الكائنات.",
+      options: [
+        {text: "  صح  ", correct: true, feedback: " ✔️أحسنت! نافذة العرض مخصّصة للتفاعل مع المشروع."},
+        {text: "خطأ", correct: false, feedback: "❌ نافذة العرض بالفعل تُستخدم للتفاعل مع الكائنات."}
+      ]
+    },
+    {
+      text: "2- لتغيير لغة برنامج CoSpaces Edu نذهب إلى",
+      options: [
+        {text: "الإعدادات", correct: true, feedback: "✔️ صحيح: يجب الذهاب إلى الإعدادات لتغيير اللغة."},
+        {text: "الملف الشخصي", correct: false, feedback: "❌ خطأ: ليس من خلال الملف الشخصي."}
+      ]
+    },
+    {
+      text: "3-الأداة التي نستخدمها لتحريك العناصر داخل المشهد تُسمى أداة التحريك.",
+      options: [
+        {text: "أداة التحريك.", correct: true, feedback: "✔️ صحيح: الأداة المستخدمة لتحريك العناصر هي أداة التحريك."},
+        {text: "أداة التحديد.", correct: false, feedback: "❌ خطأ: الأداة المستخدمة لتحريك العناصر هي أداة التحريك."}
+      ]
+    },
+    {
+      text: "4-يمكن التمييز بين إعدادات الحساب وإعدادات المشروع من خلال القوائم المختلفة في البرنامج.",
+      options: [
+        {text: "إعدادات الحساب.", correct: true, feedback: " ✔️ صحيح: هذه هي الطريقة الصحيحة للتفريق بين الإعدادات."},
+        {text: "إعدادات المشروع.", correct: false, feedback: " ❌ خطأ: يجب استخدام إعدادات الحساب."}
+      ]
+    },
+    {
+      text: "5-  يمكن التمييز بين إعدادات الحساب وإعدادات المشروع من خلال القوائم المختلفة في البرنامج.",
+      options: [
+        {text: "أداة التدوير", correct: true, feedback: " ✔️ ممتاز! هذه الأداة تتحكم في زاوية الدوران."},
+        {text: "أداة التكبير/التصغير", correct: false, feedback: " ❌ هذه الأداة فقط لتكبير وتصغير المشهد."}
+      ]
+    }
+  ];
+
+  document.getElementById("startActivityBtn").addEventListener("click", async () => {
+    studentName = document.getElementById("studentName").value.trim();
+    studentEmail = document.getElementById("studentEmail").value.trim();
+
+    if (!studentName || !studentEmail) {
+      showFeedback("⚠️ تنبيه", "يرجى إدخال الاسم والبريد الإلكتروني للمتابعة.");
+      return;
+    }
+
+    // التحقق من المحاولة السابقة
+    const { data, error } = await supabaseClient
+      .from("activity_scores")
+      .select("*")
+      .eq("student_email", studentEmail);
+
+    if (data && data.length > 0) {
+      showFeedback("⛔ لا يمكن المتابعة", "لقد قمت بحل النشاط من قبل ولا يمكنك إعادة المحاولة.");
+      return;
+    }
+
+    stepUser.style.display = "none";
+    stepQuestions.style.display = "block";
+    showQuestion();
+  });
+
+  // عرض السؤال الحالي
+  function showQuestion() {
+    const q = questions[currentQuestion];
+    questionBox.innerHTML = `
+      <h4>${q.text}</h4>
+      ${q.options.map((opt, i) => 
+        `<button class="option-btn" data-index="${i}" style="
+          display:block;margin:10px auto;padding:10px 15px;border-radius:8px;
+          border:1px solid #666;cursor:pointer;background:#f0f0f0;width:80%;
+        ">${opt.text}</button>`).join("")}
+    `;
+
+    document.querySelectorAll(".option-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt(e.target.getAttribute("data-index"));
+        handleAnswer(q.options[idx]);
+      });
+    });
+  }
+
+  // التحقق من الإجابة
+  function handleAnswer(option) {
+    if (option.correct) score++;
+    showFeedback(option.correct ? "✅ إجابة صحيحة" : "❌ إجابة خاطئة", option.feedback);
+    pendingNext = true;
+  }
+
+  // إظهار صندوق التغذية الراجعة
+  function showFeedback(title, message) {
+    feedbackTitle.textContent = title;
+    feedbackMessage.textContent = message;
+    feedbackModal.style.display = "flex";
+  }
+
+  // إغلاق الصندوق والانتقال للسؤال التالي
+  closeFeedback.addEventListener("click", () => {
+    feedbackModal.style.display = "none";
+    if (pendingNext) {
+      currentQuestion++;
+      pendingNext = false;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        finishActivity();
+      }
+    }
+  });
+
+  // إنهاء النشاط وتسجيل النتيجة
+  async function finishActivity() {
+  stepQuestions.style.display = "none";
+  resultBox.style.display = "block";
+  resultBox.innerHTML = `<h3>🎉 لقد أنهيت النشاط!</h3><p>درجتك: ${score} من ${questions.length}</p>`;
+
+  // حفظ النتيجة في Supabase
+  const { error } = await supabaseClient.from("activity_scores").insert([
+    {
+      student_name: studentName,
+      student_email: studentEmail,
+      score: score
+    }
+  ]);
+
+  if (error) {
+    console.error("خطأ في التسجيل:", error);
+    showFeedback("⚠️ خطأ", "حدث خطأ أثناء حفظ النتيجة. حاول مرة أخرى.");
+    return;
+  }
+
+  // بعد حفظ النتيجة، ننقل المستخدم إلى تبويب المحتوى رقم 4
+  setTimeout(() => {
+    const targetIndex = 4;
+
+    const forceActivateTab = (index) => {
+      document.querySelectorAll('.tab').forEach(t => {
+        const i = +t.dataset.index;
+        t.classList.toggle('active', i === index);
+        t.classList.toggle('inactive', i !== index);
+        t.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        t.setAttribute('tabindex', i > index ? '-1' : '0');
+      });
+
+      document.querySelectorAll('.sidebar .step').forEach(s => {
+        const i = +s.dataset.index;
+        s.classList.toggle('active', i === index);
+        s.classList.toggle('locked', i > index);
+        s.classList.toggle('completed', i < index);
+        s.setAttribute('aria-disabled', i > index ? 'true' : 'false');
+        s.setAttribute('tabindex', i > index ? '-1' : '0');
+      });
+
+      // المحتويات
+      const contents = Array.from(document.querySelectorAll('.tab-content'));
+      contents.forEach(c => {
+        const i = +c.dataset.index;
+        if (i === index) c.classList.add('show'); else c.classList.remove('show');
+      });
+
+      const progressBar = document.querySelector('.progress-line > i');
+      if (progressBar && contents.length) {
+        const pct = Math.round((index + 1) / contents.length * 100);
+        progressBar.style.width = pct + '%';
+      }
+    };
+
+    const tryViaModuleFlow = () => {
+      try {
+        if (window.__moduleFlow && typeof window.__moduleFlow.unlock === 'function' && typeof window.__moduleFlow.goto === 'function') {
+          window.__moduleFlow.unlock(targetIndex);
+          window.__moduleFlow.goto(targetIndex);
+          console.log('[activity] navigated via __moduleFlow.unlock + goto');
+          return true;
+        }
+      } catch (err) { console.error(err); }
+      return false;
+    };
+
+    const tryClickCompleteButton = () => {
+      const btnCandidates = [
+        document.querySelector('[data-action][data-index="' + (targetIndex - 1) + '"]'),
+        document.querySelector('[data-action][data-index="1"]'),
+        document.querySelector('[data-action]')
+      ];
+      const btn = btnCandidates.find(x => x);
+      if (btn) {
+        btn.click();
+        console.log('[activity] clicked a [data-action] button to try unlocking');
+        return true;
+      }
+      return false;
+    };
+
+    if (tryViaModuleFlow()) return;
+
+    if (tryClickCompleteButton()) {
+      setTimeout(() => {
+        if (!tryViaModuleFlow()) {
+          forceActivateTab(targetIndex);
+          console.log('[activity] fallback: forced UI update to show content ' + targetIndex);
+        }
+      }, 200);
+      return;
+    }
+
+    forceActivateTab(targetIndex);
+    console.log('[activity] fallback: forced UI update to show content ' + targetIndex);
+
+  }, 2000); // مهلة قصيرة بعد إظهار النتيجة
+}
+
+</script>
+        <!-- ========== ==========  ==========  ==========  ==========  ==========  ==========  -->
+        
+        <!-- =====   الأختبار البعدي ===== -->
+        <article class="tab-content" data-index="4" id="content-4">
+  <h3 style="text-align:center;margin-bottom:20px;">📘 الاختبار البعدي</h3>
+  <form id="posttest-form" class="quiz-form">
+    <ol>
+      <li class="question-card">
+        <p> واجهة برنامج CoSpaces EDU تحتوي على القوائم والأدوات الرئيسية. </p>
+        <label><input type="radio" name="pq1" value="true"> صح</label>
+        <label><input type="radio" name="pq1" value="false"> خطأ</label>
+      </li>
+
+      <li class="question-card">
+        <p> يمكن للمستخدم تغيير وتعديل حسابه من خلال إعدادات البرنامج. </p>
+        <label><input type="radio" name="pq2" value="true"> صح</label>
+        <label><input type="radio" name="pq2" value="false"> خطأ</label>
+      </li>
+
+      <li class="question-card">
+        <p> لا يمكن تغيير لغة برنامج CoSpaces EDU بعد تثبيته. </p>
+        <label><input type="radio" name="pq3" value="true"> صح</label>
+        <label><input type="radio" name="pq3" value="false"> خطأ</label>
+      </li>
+
+      <li class="question-card">
+        <p> من خلال القوائم الرئيسية في البرنامج يمكن التحكم في نافذة العرض. </p>
+        <label><input type="radio" name="pq4" value="true"> صح</label>
+        <label><input type="radio" name="pq4" value="false"> خطأ</label>
+      </li>
+
+      <li class="question-card">
+        <p> يستطيع المستخدم التمييز بين قوائم ضبط الإعدادات المختلفة في البرنامج.</p>
+        <label><input type="radio" name="pq5" value="true"> صح</label>
+        <label><input type="radio" name="pq5" value="false"> خطأ</label>
+      </li>
+    </ol>
+
+    <div style="margin-top:18px;display:flex;justify-content:center;">
+      <button type="submit" class="btn primary">📤 أرسل الإجابات</button>
+    </div>
+  </form>
+  <p id="posttest-result" style="margin-top:15px;font-weight:bold;text-align:center;"></p>
+</article>
+<style>
+  .quiz-form {
+    max-width: 700px;
+    margin: auto;
+  }
+
+  .question-card {
+    background: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+  }
+
+  .question-card:hover {
+    background: #eef6ff;
+    transform: scale(1.02);
+  }
+
+  .question-card p {
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .question-card label {
+    display: inline-block;
+    margin-right: 15px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .btn.primary {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .btn.primary:hover {
+    background: #0056b3;
+  }
+</style>
+<script>
+  document.getElementById("posttest-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // الإجابات الصحيحة
+    const correctAnswers = {
+      pq1: "true",
+      pq2: "true",
+      pq3: "true",
+      pq4: "true",
+      pq5: "true"
+    };
+
+    let score = 0;
+    let total = Object.keys(correctAnswers).length;
+
+    for (let q in correctAnswers) {
+      let answer = document.querySelector(`input[name="${q}"]:checked`);
+      if (answer && answer.value === correctAnswers[q]) {
+        score++;
+      }
+    }
+
+    let percentage = (score / total) * 100;
+    let resultEl = document.getElementById("posttest-result");
+
+    if (percentage >= 50) {
+      // نجاح
+      resultEl.innerHTML = "🎉 لقد اجتزت الوحدة بنجاح بنسبة " + percentage.toFixed(0) + "% ✅ جاري نقلك للصفحة التالية...";
+      setTimeout(() => {
+        window.location.href = "module4.html"; // ضع رابط الصفحة التالية هنا
+      }, 3000);
+    } else {
+  // فشل
+  resultEl.innerHTML = "❌ للأسف، حصلت على " + percentage.toFixed(0) + "% وفشلت في اجتياز الوحدة. سيتم إعادتك لدراسة المحتوى.";
+  setTimeout(() => {
+    if (window.__moduleFlow && typeof window.__moduleFlow.goto === "function") {
+      // إعادة المستخدم لتبويب المحتوى
+      window.__moduleFlow.goto(2);
+      if (window.__moduleFlow.getState().current !== 2) {
+        window.__moduleFlow.unlock(2);
+        window.__moduleFlow.goto(2);
+      }
+    } else {
+   
+      const contentTab = document.querySelector('.tab[data-index="2"]');
+      if (contentTab) contentTab.click();
+    }
+  }, 3000);
+}
+
+  });
+</script>
+
+        <!-- ========== ==========  ==========  ==========  ==========  ==========  ==========  -->
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function(){
+      // نموذج التحكم بتسلسل التبويبات
+      const tabs = Array.from(document.querySelectorAll('.tab'));
+      const steps = Array.from(document.querySelectorAll('.sidebar .step'));
+      const contents = Array.from(document.querySelectorAll('.tab-content'));
+      const progressBar = document.querySelector('.progress-line > i');
+
+      let unlocked = 0; 
+      let current = 0;
+
+      function updateUI(){
+        // top tabs
+        tabs.forEach(t => {
+          const idx = +t.dataset.index;
+          t.classList.toggle('active', idx===current);
+          t.classList.toggle('inactive', idx!==current);
+          t.setAttribute('aria-selected', idx===current);
+          // disabled if locked
+          if(idx>unlocked){t.classList.add('inactive'); t.setAttribute('tabindex', '-1');} else {t.setAttribute('tabindex','0')}
+        });
+        // sidebar steps
+        steps.forEach(s=>{
+          const idx = +s.dataset.index;
+          s.classList.toggle('active', idx===current);
+          s.classList.toggle('locked', idx>unlocked);
+          s.classList.toggle('completed', idx<unlocked);
+          s.setAttribute('aria-disabled', idx>unlocked);
+          s.setAttribute('tabindex', idx>unlocked?'-1':'0');
+        });
+        // content
+        contents.forEach(c=>{
+          const idx = +c.dataset.index;
+          if(idx===current){c.classList.add('show');} else {c.classList.remove('show');}
+        });
+        // progress
+        const pct = Math.round((unlocked+1)/contents.length*100);
+        progressBar.style.width = pct + '%';
+      }
+
+      function goto(index){
+        if(index>unlocked) return;
+        current = index;
+        updateUI();
+      }
+
+      tabs.forEach(t=>{
+        t.addEventListener('click', ()=>{const i=+t.dataset.index; goto(i);});
+        t.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); const i=+t.dataset.index; goto(i);} });
+      });
+
+      steps.forEach(s=>{
+        s.addEventListener('click', ()=>{ const i=+s.dataset.index; goto(i); });
+        s.addEventListener('keydown',(e)=>{ if((e.key==='Enter' || e.key===' ') && +s.dataset.index <= unlocked){ e.preventDefault(); goto(+s.dataset.index)} });
+      });
+
+      document.querySelectorAll('[data-action]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const idx = +btn.dataset.index;
+          if(idx>=unlocked){ unlocked = Math.min(contents.length-1, idx+1); }
+          const target = Math.min(contents.length-1, idx+1);
+          current = target<=unlocked?target:idx;
+          updateUI();
+        });
+      });
+
+      document.getElementById('prevTab').addEventListener('click', ()=>{ if(current>0) goto(current-1); });
+      document.getElementById('nextTab').addEventListener('click', ()=>{ if(current<unlocked) goto(current+1); });
+
+      document.getElementById('resetFlow').addEventListener('click', ()=>{
+        unlocked = 0; current = 0; updateUI();
+      });
+
+      updateUI();
+
+      document.addEventListener('click', e=>{
+        const el = e.target.closest('.tab, .step');
+        if(!el) return;
+        const idx = +el.dataset.index;
+        if(typeof idx === 'number' && idx>unlocked){
+          el.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:450,easing:'cubic-bezier(.2,.9,.2,1)'});
+        }
+      });
+     
+      window.addEventListener('hashchange', ()=>{ const h = location.hash.replace('#',''); const i = parseInt(h); if(!isNaN(i) && i<=unlocked) goto(i); });
+
+      window.__moduleFlow = {goto,unlock: (n)=>{unlocked = Math.max(unlocked,n); updateUI();},getState: ()=>({unlocked,current})};
+
+    })();
+  </script>
+  <script>
+  function goToTab(tabId) {
+    window.location.href = `index.html?tab=${tabId}`;
+  }
+</script>
+
+</body>
+</html>
