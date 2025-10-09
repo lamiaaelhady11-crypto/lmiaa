@@ -30,38 +30,86 @@
     }
 
     /* ===== الهيدر ===== */
-    header {
+   /* ===== الهيدر ===== */
+header {
   width: 100%;
   display: flex;
-  justify-content: space-between;    
+  justify-content: space-between;
   align-items: center;
-  padding: 20px 20px;
-  background: linear-gradient(to left, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+  padding: 8px 25px;
+  background: linear-gradient(to left, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
   backdrop-filter: blur(15px);
-  box-shadow: 0 6px 25px rgba(0,0,0,0.3);
-  border-bottom: 3px solid rgba(0,245,255,0.4);
-  border-radius: 0 0 25px 25px;       
-  animation: slideDown 1.3s ease;
-  direction: rtl;                       
-  position: sticky;                  
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  border-bottom: 2px solid rgba(0,245,255,0.4);
+  border-radius: 0 0 18px 18px;
+  animation: slideDown 1s ease;
+  direction: rtl;
+  position: sticky;
   top: 0;
   z-index: 1000;
+  transition: all 0.4s ease;
 }
 
-/* شعارات الهيدر */
-header img {
-  width: 80px;
-  height: 80px;
+/* ===== الشعارات ===== */
+.logo {
+  width: 60px;
+  height: 60px;
   object-fit: contain;
-  cursor: pointer;
-  filter: drop-shadow(0 0 6px #00f5ff);
-  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: drop-shadow(0 0 5px #00f5ff);
+  transition: transform 0.4s ease, filter 0.4s ease;
 }
 
-header img:hover {
-  transform: scale(1.1) rotate(6deg);
-  filter: drop-shadow(0 0 16px #ff00c8);
+.logo:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 12px #ff00c8);
 }
+
+/* ===== القسم الأوسط ===== */
+.header-center {
+  flex: 1;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.main-title {
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin: 4px 0 6px;
+  line-height: 1.6;
+  text-shadow: 0 0 8px rgba(0,245,255,0.4);
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.names {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #dffcff;
+  font-weight: 500;
+  text-shadow: 0 0 5px rgba(0,245,255,0.4);
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+/* ===== عند التمرير للأسفل ===== */
+header.scrolled {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.25);
+}
+
+header.scrolled .main-title,
+header.scrolled .names {
+  color: #022;
+  text-shadow: 0 0 8px #00ff91;
+  font-weight: 600;
+}
+
+/* ===== أنيميشن الدخول ===== */
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 
 /* النص أو العنوان في المنتصف */
 header h2 {
@@ -242,11 +290,34 @@ header .cta-btn:hover {
 <body>
 
   <!-- ===== الهيدر ===== -->
-  <header>
-    <img src="photo/الجامعه.png" alt="الشعار الأول">
-    <img src="photo/القسم.png" alt="الشعار الثاني">
-    <img src="photo/الكليه.png" alt="الشعار الثالث">
-  </header>
+  <header id="main-header">
+  <img src="photo/الكليه.png" alt="شعار الجامعة" class="logo left-logo">
+  
+  <div class="header-center">
+    <p class="main-title">
+      مستوى التغذية الراجعة التكيفية (الموجزة/التفصيلية) وأثرة على تنمية مهارات تصميم بيئات المحاكاة التفاعلية وخفض التلكؤ الأكاديمي لدى طلاب الدراسات العليا بكلية التربية النوعية
+    </p>
+    <div class="names">
+      <span class="right">د/ لمياء الهادي عبد العظيم</span>
+      
+      <span class="left">د/ إسلام محمود لطفي</span>
+    </div>
+  </div>
+
+  <img src="photo/القسم.png" alt="شعار الكلية" class="logo right-logo">
+</header>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('main-header');
+    if (window.scrollY > 30) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+</script>
+
 
   <!-- ===== الحاوية البيضاء ===== -->
   <div class="main-wrapper">
@@ -489,7 +560,7 @@ section p, section li {
 
       <!-- داخل التبويب الثاني -->
 <div id="tab2" class="tab-content active">
-  <h2 class="form-title">📝 المقياس الدراسي (R-SPQ-2F)  </h2>
+  <h2 class="form-title">📝 المقياس الدراسي (R-SPQ-2F)</h2>
 
   <form id="spqForm">
     <!-- بيانات المشارك -->
@@ -528,6 +599,14 @@ section p, section li {
   <div id="msg"></div>
 </div>
 
+<!-- ✅ صندوق الرسائل (Modal) -->
+<div id="modalBox" class="modal">
+  <div class="modal-content">
+    <p id="modalMessage"></p>
+    <button id="modalBtn">حسنًا</button>
+  </div>
+</div>
+
 <style>
   #tab2 {
     direction: rtl;
@@ -546,6 +625,56 @@ section p, section li {
   .submit-btn {background:#0077b6;color:#fff;border:none;padding:12px 20px;border-radius:6px;font-size:16px;cursor:pointer;}
   .submit-btn:hover {background:#023e8a;}
   #msg {margin-top:15px;font-weight:bold;}
+
+  /* 🎨 تنسيق الصندوق (Modal) */
+  .modal {
+    display: none; 
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .modal-content {
+    background: #fff;
+    color: #022;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 400px;
+    width: 80%;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+    animation: slideUp 0.5s ease;
+  }
+
+  #modalBtn {
+    background: #00b894;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  #modalBtn:hover {
+    background: #019870;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes slideUp {
+    from {transform: translateY(40px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+  }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -626,11 +755,18 @@ form.addEventListener('submit', async (e) => {
   }
 
   const responseId = respData.id;
-  // تجهيز إجابات الأسئلة
   const answers = [];
+  let positiveCount = 0;
+  let negativeCount = 0;
+
+  // تحليل الإجابات
   questionsText.forEach((qText, i) => {
     const val = formData.get(`q${i+1}`);
     const [score, label] = val.split('|');
+
+    if (["أحياناً","غالباً","دائماً"].includes(label)) positiveCount++;
+    if (["نادراً جداً","نادراً"].includes(label)) negativeCount++;
+
     answers.push({
       response_id: responseId,
       question_number: i+1,
@@ -640,7 +776,7 @@ form.addEventListener('submit', async (e) => {
     });
   });
 
-  // إدخال الإجابات
+  // حفظ الإجابات
   const { error: ansError } = await supabase
     .from('answers_ar_spq2f')
     .insert(answers);
@@ -653,9 +789,28 @@ form.addEventListener('submit', async (e) => {
     msg.style.color = 'green';
     msg.textContent = '✅ تم حفظ الاستجابة كاملة بنجاح!';
     form.reset();
+
+    // 🔹 تحديد النتيجة وعرض الرسالة المناسبة
+    const modal = document.getElementById('modalBox');
+    const modalMsg = document.getElementById('modalMessage');
+    const modalBtn = document.getElementById('modalBtn');
+
+    if (positiveCount > 10) {
+      modalMsg.textContent = "✅ سيتم توجيهك الآن لدراسة البيئة ذات التغذية الراجعة الموجزة.";
+      modal.style.display = "flex";
+      modalBtn.onclick = () => {
+        modal.style.display = "none";
+        window.location.href = "https://lamiaaelhady11-crypto.github.io/lmiaa/"; // 🔗 رابط مؤقت
+      };
+    } else if (negativeCount > 10) {
+      modalMsg.textContent = "ℹ️ أكمل دراستك في البيئة ذات التغذية الراجعة التفصيلية الحالية.";
+      modal.style.display = "flex";
+      modalBtn.onclick = () => { modal.style.display = "none"; };
+    }
   }
 });
 </script>
+
 
                   <!-- ===== 4 ===== -->
 
