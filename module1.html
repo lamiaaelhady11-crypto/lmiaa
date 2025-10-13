@@ -332,31 +332,31 @@ header .cta-btn:hover {
   <form id="pretest-form" class="quiz-form">
     <ol>
       <li class="question-card">
-        <p> يذكر تعريف بيئات المحاكاة التفاعلية</p>
+        <p> بيئات المحاكاة التفاعلية هي بيئات رقمية تتيح للمتعلمين التفاعل مع مواقف واقعية افتراضية بهدف التعلم والتدريب.  </p>
         <label><input type="radio" name="q1" value="true"> صح</label>
         <label><input type="radio" name="q1" value="false"> خطأ</label>
       </li>
 
       <li class="question-card">
-        <p> يميز بين بيئات المحاكاة التفاعلية وبيئات التعلم الحقيقية</p>
+        <p> بيئات التعلم الحقيقية تشبه تمامًا بيئات المحاكاة التفاعلية من حيث عدم وجود أي فرق في التفاعل أو الأهداف التعليمية. </p>
         <label><input type="radio" name="q2" value="true"> صح</label>
         <label><input type="radio" name="q2" value="false"> خطأ</label>
       </li>
 
       <li class="question-card">
-        <p> يعرف برنامج CoSpaces Edu</p>
+        <p> برنامج CoSpaces Edu هو منصة تتيح للمتعلمين إنشاء عوالم ثلاثية الأبعاد وتفاعلية باستخدام الواقع الافتراضي والواقع المعزز. </p>
         <label><input type="radio" name="q3" value="true"> صح</label>
         <label><input type="radio" name="q3" value="false"> خطأ</label>
       </li>
 
       <li class="question-card">
-        <p> يعدد استخدامات برنامج CoSpaces Edu</p>
+        <p> من استخدامات برنامج CoSpaces Edu تصميم الألعاب فقط دون إمكانية إنشاء مشاهد تعليمية أو عروض تفاعلية. </p>
         <label><input type="radio" name="q4" value="true"> صح</label>
         <label><input type="radio" name="q4" value="false"> خطأ</label>
       </li>
 
       <li class="question-card">
-        <p> يوضح مميزات برنامج CoSpaces Edu</p>
+        <p> من مميزات برنامج CoSpaces Edu أنه يعزز الإبداع والتفكير البرمجي والتعلم النشط لدى الطلاب. </p>
         <label><input type="radio" name="q5" value="true"> صح</label>
         <label><input type="radio" name="q5" value="false"> خطأ</label>
       </li>
@@ -421,7 +421,7 @@ header .cta-btn:hover {
 document.getElementById("pretest-form").addEventListener("submit", function(e) {
   e.preventDefault();
 
-  const correctAnswers = { q1:"true", q2:"true", q3:"true", q4:"true", q5:"true" };
+  const correctAnswers = { q1:"true", q2:"false", q3:"true", q4:"false", q5:"true" };
   let score = 0;
   let total = Object.keys(correctAnswers).length;
   for (let q in correctAnswers) {
@@ -733,42 +733,43 @@ document.getElementById("pretest-form").addEventListener("submit", function(e) {
 
   // الأسئلة مع الإجابات والتغذية الراجعة
   const questions = [
-    {
-      text: "1- يذكر تعريف بيئات المحاكاة التفاعلية.",
-      options: [
-        {text: "هي برامج تحاكي الواقع وتسمح بالتفاعل.", correct: true, feedback: "✔️ صحيح: هي برامج تحاكي الواقع وتتيح تفاعل المتعلم."},
-        {text: "هي مكان للتعلم التقليدي.", correct: false, feedback: "❌ خطأ: ليست مكاناً للتعلم التقليدي، بل بيئة افتراضية للتفاعل."}
-      ]
-    },
-    {
-      text: "2- يميز بين بيئات المحاكاة التفاعلية وبيئات التعلم الحقيقية.",
-      options: [
-        {text: "تتيح المحاكاة التفاعلية التعلم بدون بيئة مادية حقيقية.", correct: true, feedback: "✔️ صحيح: الفرق الأساسي هو غياب البيئة المادية."},
-        {text: "المحاكاة التفاعلية لا تختلف عن البيئة الحقيقية.", correct: false, feedback: "❌ خطأ: المحاكاة تختلف عن الحقيقية لأنها افتراضية."}
-      ]
-    },
-    {
-      text: "3- يعرف برنامج CoSpaces Edu.",
-      options: [
-        {text: "برنامج لإنشاء محتوى تفاعلي ثلاثي الأبعاد.", correct: true, feedback: "✔️ صحيح: هو منصة لإنشاء مشاهد 3D تعليمية."},
-        {text: "هو محرر صور ثابتة.", correct: false, feedback: "❌ خطأ: ليس محرر صور بل بيئة تفاعلية ثلاثية الأبعاد."}
-      ]
-    },
-    {
-      text: "4- يعدد استخدامات برنامج CoSpaces Edu.",
-      options: [
-        {text: "إنشاء قصص تفاعلية وعروض تعليمية.", correct: true, feedback: "✔️ صحيح: يستخدم لإنشاء قصص تعليمية وتفاعلية."},
-        {text: "يستخدم فقط لحل المعادلات الرياضية.", correct: false, feedback: "❌ خطأ: ليس مخصصاً للرياضيات فقط."}
-      ]
-    },
-    {
-      text: "5- يوضح مميزات برنامج CoSpaces Edu.",
-      options: [
-        {text: "يدعم الواقع الافتراضي والذكاء الإبداعي.", correct: true, feedback: "✔️ صحيح: من أهم مميزاته دعم VR/AR وسهولة الاستخدام."},
-        {text: "لا يدعم أي تقنيات حديثة.", correct: false, feedback: "❌ خطأ: بالعكس، يدعم تقنيات حديثة مثل VR/AR."}
-      ]
-    }
-  ];
+  {
+    text: "1- ما المقصود ببيئات المحاكاة التفاعلية؟",
+    options: [
+      {text: "هي بيئات رقمية تحاكي مواقف من الواقع وتتيح للمتعلمين التفاعل معها.", correct: true, feedback: "✔️ صحيح: هي بيئات رقمية تتيح التعلم من خلال التفاعل والتجربة."},
+      {text: "هي فصول دراسية تقليدية تعتمد على الشرح المباشر.", correct: false, feedback: "❌ خطأ: ليست فصولاً تقليدية، بل بيئات افتراضية تفاعلية."}
+    ]
+  },
+  {
+    text: "2- كيف تختلف بيئات المحاكاة التفاعلية عن بيئات التعلم الحقيقية؟",
+    options: [
+      {text: "المحاكاة التفاعلية تتم في بيئة افتراضية بينما التعلم الحقيقي يتم في بيئة مادية.", correct: true, feedback: "✔️ صحيح: الفرق أن الأولى افتراضية والثانية مادية واقعية."},
+      {text: "كلاهما يعتمد على التجربة الواقعية بنفس الطريقة تمامًا.", correct: false, feedback: "❌ خطأ: بيئات المحاكاة تحاكي الواقع لكنها ليست حقيقية."}
+    ]
+  },
+  {
+    text: "3- ما هو برنامج CoSpaces Edu؟",
+    options: [
+      {text: "هو برنامج لإنشاء عوالم تعليمية ثلاثية الأبعاد وتفاعلية.", correct: true, feedback: "✔️ صحيح: CoSpaces Edu منصة لإنشاء محتوى 3D تفاعلي تعليمي."},
+      {text: "هو برنامج لمعالجة النصوص وكتابة التقارير.", correct: false, feedback: "❌ خطأ: ليس برنامج نصوص بل لإنشاء محتوى تعليمي تفاعلي."}
+    ]
+  },
+  {
+    text: "4- في أي مجالات يمكن استخدام برنامج CoSpaces Edu داخل العملية التعليمية؟",
+    options: [
+      {text: "في إنشاء قصص تفاعلية، وألعاب تعليمية، وتمثيل مواقف تعليمية واقعية.", correct: true, feedback: "✔️ صحيح: يستخدم في مشروعات تعليمية متنوعة تدعم التعلم النشط."},
+      {text: "في تشغيل الفيديوهات فقط دون أي تفاعل.", correct: false, feedback: "❌ خطأ: البرنامج يتيح التفاعل والابتكار وليس مجرد المشاهدة."}
+    ]
+  },
+  {
+    text: "5- ما أبرز مميزات استخدام برنامج CoSpaces Edu؟",
+    options: [
+      {text: "يدعم تقنيات الواقع الافتراضي ويشجع على الإبداع والتفكير البرمجي.", correct: true, feedback: "✔️ صحيح: من مميزاته دعم VR/AR وتنمية مهارات الإبداع."},
+      {text: "يقتصر على عرض محتوى ثابت دون تفاعل.", correct: false, feedback: "❌ خطأ: يتميز البرنامج بالتفاعل والتصميم الحر للمحتوى."}
+    ]
+  }
+];
+
 
   document.getElementById("startActivityBtn").addEventListener("click", async () => {
     studentName = document.getElementById("studentName").value.trim();
@@ -1197,4 +1198,5 @@ document.getElementById("pretest-form").addEventListener("submit", function(e) {
 
 </body>
 </html>
+
 
